@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐼 Chinese</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF4757;
+    --orange: #FF6B35;
+    --yellow: #FFD93D;
+    --green: #6BCB77;
+    --blue: #4D96FF;
+    --purple: #C77DFF;
+    --pink: #FF6B9D;
+    --bg: #FFF8F0;
+    --card: #FFFFFF;
+    --text: #2D2D2D;
+    --soft: #F5EDE0;
+    --border: #E8D5C0;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP NAV ===== */
+  .topnav {
+    background: linear-gradient(135deg, #FF4757, #FF6B35);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 4px 16px rgba(255,71,87,0.3);
+    position: sticky; top:0; z-index:100;
+  }
+  .logo { font-size:1.5rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:8px; }
+  .logo span { font-size:1.8rem; }
+
+  .nav-tabs { display:flex; gap:4px; }
+  .nav-tab {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight:700; font-size:.85rem;
+    color: rgba(255,255,255,0.8);
+    cursor:pointer; border:none; background:transparent;
+    transition: all .2s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.2); color:#fff; }
+  .nav-tab.active { background:#fff; color: var(--red); }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page { display:none; padding:24px; max-width:900px; margin:0 auto; }
+  .page.active { display:block; }
+
+  .page-title {
+    font-size:2rem; font-weight:900;
+    margin-bottom:8px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .page-subtitle { color:#888; font-size:1rem; margin-bottom:28px; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border);
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    border: none; cursor: pointer;
+    transition: all .2s;
+    display: inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .btn-red { background: var(--red); color:#fff; }
+  .btn-green { background: var(--green); color:#fff; }
+  .btn-blue { background: var(--blue); color:#fff; }
+  .btn-orange { background: var(--orange); color:#fff; }
+  .btn-gray { background: #eee; color:#555; }
+  .btn-sm { padding:8px 18px; font-size:.9rem; }
+
+  /* ===== HOME PAGE ===== */
+  #home .hero {
+    background: linear-gradient(135deg, #FFE5E8, #FFF3D6);
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 28px;
+    border: 2px solid #FFD5B0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-emoji { font-size: 5rem; margin-bottom: 12px; display:block;
+    animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero h1 { font-size:2.2rem; font-weight:900; color: var(--red); margin-bottom:8px; }
+  .hero p { font-size:1.1rem; color:#666; margin-bottom:24px; }
+
+  .menu-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+  @media(min-width:600px){ .menu-grid { grid-template-columns: repeat(4,1fr); } }
+
+  .menu-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor:pointer;
+    border: 3px solid var(--border);
+    transition: all .25s;
+    box-shadow: var(--shadow);
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: currentColor; }
+  .menu-card .icon { font-size:2.8rem; margin-bottom:10px; display:block; }
+  .menu-card .label { font-weight:800; font-size:1rem; color: var(--text); }
+  .menu-card .sub { font-size:.8rem; color:#999; margin-top:4px; }
+
+  .menu-card.red { color: var(--red); }
+  .menu-card.blue { color: var(--blue); }
+  .menu-card.green { color: var(--green); }
+  .menu-card.purple { color: var(--purple); }
+
+  /* ===== LEARN PAGE ===== */
+  .category-pills { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+  .pill {
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight:700; font-size:.9rem;
+    cursor:pointer; border:2px solid transparent;
+    transition: all .2s;
+    background: var(--soft);
+    color: var(--text);
+  }
+  .pill.active, .pill:hover { background: var(--red); color:#fff; }
+
+  .learn-words-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap:16px; }
+  .word-tile {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px 14px;
+    text-align:center;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    cursor:pointer;
+    transition: all .2s;
+  }
+  .word-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .word-tile .chinese { font-family:'Noto Sans SC',sans-serif; font-size:2.4rem; font-weight:900;
+    color: var(--red); display:block; margin-bottom:6px; }
+  .word-tile .pinyin { font-size:.95rem; color: var(--blue); font-weight:700; margin-bottom:4px; }
+  .word-tile .thai { font-size:.9rem; color:#666; }
+  .word-tile .tone-badge {
+    display:inline-block; padding:2px 8px;
+    border-radius:20px; font-size:.75rem; font-weight:700;
+    margin-top:6px;
+  }
+
+  .set-nav { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .set-info { font-weight:700; color:#888; font-size:.95rem; }
+
+  /* ===== FLASHCARD PAGE ===== */
+  .fc-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+
+  .flashcard-wrap { perspective:1000px; width:100%; max-width:400px; height:260px; margin:0 auto 28px; cursor:pointer; }
+  .flashcard-inner {
+    width:100%; height:100%;
+    position:relative;
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.4,.2,.2,1);
+  }
+  .flashcard-wrap.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position:absolute; width:100%; height:100%;
+    border-radius: 28px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    backface-visibility: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    padding: 24px;
+  }
+  .fc-front {
+    background: linear-gradient(135deg, #FF4757, #FF6B35);
+    color:#fff;
+  }
+  .fc-front .big-char {
+    font-family:'Noto Sans SC',sans-serif; font-size:5rem; font-weight:900;
+    line-height:1; margin-bottom:8px;
+  }
+  .fc-front .hint { opacity:.7; font-size:.9rem; font-weight:600; }
+  .fc-back { background: linear-gradient(135deg, #FFF3D6, #FFE5E8); transform: rotateY(180deg); }
+  .fc-back .pinyin-big { font-size:2rem; font-weight:900; color: var(--blue); margin-bottom:8px; }
+  .fc-back .thai-big { font-size:1.4rem; font-weight:700; color: var(--text); margin-bottom:6px; }
+  .fc-back .tone-info { font-size:.9rem; color:#999; }
+
+  .fc-progress { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .fc-count { font-weight:700; color:#888; }
+  .progress-bar { flex:1; height:8px; background:#eee; border-radius:4px; overflow:hidden; }
+  .progress-fill { height:100%; background: var(--red); border-radius:4px; transition: width .3s; }
+
+  .fc-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .know-btn { background: var(--green); color:#fff; }
+  .unknow-btn { background: #eee; color:#555; }
+
+  .fc-category-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .fc-tab {
+    padding:6px 16px; border-radius:20px; font-weight:700; font-size:.85rem;
+    cursor:pointer; border:2px solid var(--border); background:var(--card);
+    transition:all .2s;
+  }
+  .fc-tab.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+  /* ===== PINYIN PAGE ===== */
+  .tone-section { margin-bottom:32px; }
+  .section-title { font-size:1.3rem; font-weight:800; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+
+  .tone-cards { display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+  @media(min-width:600px){ .tone-cards { grid-template-columns: repeat(4,1fr); } }
+
+  .tone-card {
+    border-radius:20px; padding:20px 16px; text-align:center;
+    border: 3px solid transparent;
+    box-shadow: var(--shadow);
+    transition: all .2s;
+    cursor:pointer;
+  }
+  .tone-card:hover { transform:translateY(-4px); }
+  .tone-card.t1 { background:#E3F2FF; border-color:#90CAF9; }
+  .tone-card.t2 { background:#E8F5E9; border-color:#A5D6A7; }
+  .tone-card.t3 { background:#FFF8E1; border-color:#FFE082; }
+  .tone-card.t4 { background:#FCE4EC; border-color:#F48FB1; }
+  .tone-card.t0 { background:#F3E5F5; border-color:#CE93D8; }
+
+  .tone-num { font-size:1.8rem; font-weight:900; margin-bottom:6px; }
+  .tone-name { font-weight:700; font-size:.95rem; margin-bottom:8px; }
+  .tone-desc { font-size:.8rem; color:#666; margin-bottom:10px; }
+  .tone-example { font-family:'Noto Sans SC',sans-serif; font-size:1.5rem; font-weight:900; }
+
+  /* Road animation for tones */
+  .road-container { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:24px; }
+  @media(min-width:600px){ .road-container { grid-template-columns:repeat(4,1fr); } }
+
+  .road-card {
+    border-radius:16px; padding:14px; background:var(--card);
+    border:2px solid var(--border); box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .road-label { font-weight:800; font-size:.9rem; margin-bottom:8px; }
+  .road-svg-wrap { position:relative; height:80px; }
+  .road-svg-wrap svg { width:100%; height:100%; }
+  .car { transition: offset-distance 3s ease-in-out; }
+
+  /* Static road image - pictorial */
+  .static-road {
+    background: #f0f7ff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 2px solid #d0e8ff;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+  @media(min-width:600px){ .static-road { grid-template-columns: repeat(4,1fr); } }
+
+  .road-static-item { text-align:center; }
+  .road-static-item .rs-label { font-weight:800; font-size:.85rem; margin-bottom:6px; }
+
+  /* Pinyin table */
+  .pinyin-table-wrap { overflow-x:auto; margin-bottom:24px; }
+  .pinyin-table { border-collapse:collapse; width:100%; font-size:.9rem; }
+  .pinyin-table th {
+    background: var(--red); color:#fff;
+    padding:10px 14px; text-align:center; font-weight:800;
+  }
+  .pinyin-table td {
+    padding:10px 14px; text-align:center;
+    border-bottom:1px solid var(--border);
+    font-weight:600;
+  }
+  .pinyin-table tr:nth-child(even) td { background: var(--soft); }
+  .pinyin-table .initial { color:var(--blue); font-weight:800; }
+  .pinyin-table .final { color:var(--green); font-weight:800; }
+
+  /* ===== EXERCISES PAGE ===== */
+  .exercise-tabs { display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap; }
+  .ex-tab {
+    padding:10px 20px; border-radius:20px; font-weight:700;
+    cursor:pointer; border:2px solid var(--border); background:var(--card);
+    transition:all .2s;
+  }
+  .ex-tab.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+
+  .exercise-area { min-height:300px; }
+
+  .quiz-question {
+    font-size:1.1rem; font-weight:700; margin-bottom:20px;
+    padding:16px; background:var(--soft); border-radius:12px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .quiz-chinese { font-family:'Noto Sans SC',sans-serif; font-size:2.5rem; font-weight:900; color:var(--red); }
+  .quiz-options { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:20px; }
+  .quiz-opt {
+    padding:14px; border-radius:14px; text-align:center;
+    cursor:pointer; border:2px solid var(--border); background:var(--card);
+    font-weight:700; font-size:1rem; transition:all .2s;
+    font-family:'Noto Sans SC',sans-serif;
+  }
+  .quiz-opt:hover { border-color:var(--blue); background:#f0f7ff; }
+  .quiz-opt.correct { background:#d4f5d4; border-color:var(--green); color:var(--green); }
+  .quiz-opt.wrong { background:#ffd5d5; border-color:var(--red); color:var(--red); }
+
+  .score-display {
+    display:flex; align-items:center; gap:16px; padding:16px 20px;
+    background:var(--soft); border-radius:14px; margin-bottom:16px;
+    font-weight:700;
+  }
+  .score-num { font-size:2rem; font-weight:900; color:var(--red); }
+
+  /* Match game */
+  .match-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  @media(max-width:500px){ .match-grid { grid-template-columns:repeat(2,1fr); } }
+  .match-card {
+    aspect-ratio:1; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-weight:800; cursor:pointer;
+    border:2px solid var(--border); background:var(--card);
+    font-size:1rem; text-align:center; padding:8px;
+    transition:all .2s; user-select:none;
+  }
+  .match-card:hover { border-color:var(--blue); transform:scale(1.05); }
+  .match-card.selected { background:var(--blue); color:#fff; border-color:var(--blue); transform:scale(1.05); }
+  .match-card.matched { background:var(--green); color:#fff; border-color:var(--green); opacity:.7; pointer-events:none; }
+  .match-card.wrong-shake { animation: shake .4s; border-color:var(--red); background:#ffd5d5; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .match-card .zh { font-family:'Noto Sans SC',sans-serif; font-size:1.4rem; }
+
+  /* TF game */
+  .tf-word {
+    text-align:center; padding:28px; background:var(--soft);
+    border-radius:20px; margin-bottom:20px;
+  }
+  .tf-word .zh { font-family:'Noto Sans SC',sans-serif; font-size:4rem; font-weight:900; color:var(--red); }
+  .tf-word .meaning { font-size:1.2rem; font-weight:700; margin-top:8px; color:#555; }
+  .tf-btns { display:flex; gap:16px; justify-content:center; }
+  .tf-btn {
+    width:100px; height:60px; border-radius:16px; font-size:1.5rem;
+    border:none; cursor:pointer; font-weight:900; transition:all .2s;
+  }
+  .tf-btn:hover { transform:scale(1.1); }
+  .tf-correct { background:var(--green); }
+  .tf-wrong { background:var(--red); }
+  .tf-result { text-align:center; font-weight:800; font-size:1.2rem; padding:12px; border-radius:12px; margin-top:16px; }
+  .tf-result.ok { background:#d4f5d4; color:var(--green); }
+  .tf-result.bad { background:#ffd5d5; color:var(--red); }
+
+  /* Timer */
+  .timer-display {
+    font-size:2rem; font-weight:900; color:var(--orange);
+    font-variant-numeric:tabular-nums;
+  }
+  .timer-bar { height:10px; background:#eee; border-radius:5px; overflow:hidden; margin-bottom:12px; }
+  .timer-fill { height:100%; background:var(--orange); border-radius:5px; transition:width .1s linear; }
+
+  /* ===== GAMES PAGE ===== */
+  .game-mode-banner {
+    display:flex; gap:12px; margin-bottom:24px;
+    background:var(--soft); border-radius:16px; padding:16px;
+    align-items:center; flex-wrap:wrap;
+  }
+  .mode-btn {
+    padding:10px 20px; border-radius:20px; font-weight:800; font-size:.95rem;
+    cursor:pointer; border:2px solid transparent; transition:all .2s;
+  }
+  .mode-btn.school { background:var(--blue); color:#fff; }
+  .mode-btn.home { background:var(--orange); color:#fff; }
+  .mode-btn.inactive { background:#fff; color:#888; border-color:var(--border); }
+  .mode-label { font-weight:700; color:#666; }
+
+  .game-cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+  .game-card {
+    border-radius:20px; padding:24px 16px; text-align:center;
+    cursor:pointer; border:3px solid var(--border); background:var(--card);
+    box-shadow:var(--shadow); transition:all .25s;
+  }
+  .game-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+  .game-card .g-icon { font-size:2.5rem; margin-bottom:10px; }
+  .game-card .g-name { font-weight:800; font-size:1rem; margin-bottom:4px; }
+  .game-card .g-desc { font-size:.8rem; color:#999; }
+
+  .game-area { display:none; }
+  .game-area.active { display:block; }
+
+  .result-screen {
+    text-align:center; padding:40px 20px;
+    background:linear-gradient(135deg,#FFF3D6,#FFE5E8);
+    border-radius:24px; border:2px solid var(--border);
+  }
+  .result-emoji { font-size:4rem; margin-bottom:12px; }
+  .result-score { font-size:3rem; font-weight:900; color:var(--red); margin-bottom:8px; }
+  .result-msg { font-size:1.1rem; color:#666; margin-bottom:24px; }
+
+  /* ===== UTILITIES ===== */
+  .flex-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .spacer { flex:1; }
+  .badge {
+    display:inline-block; padding:3px 10px; border-radius:20px;
+    font-size:.75rem; font-weight:700; background:var(--yellow); color:#333;
+  }
+  .star { color: var(--yellow); font-size:1.2rem; }
+
+  /* Confetti */
+  .confetti-container { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+  .confetti-piece {
+    position:absolute; width:10px; height:10px; border-radius:2px;
+    animation: fall 1.5s linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity:0; }
+  }
+
+  /* Sound btn */
+  .sound-btn {
+    background:none; border:2px solid var(--border); border-radius:50%;
+    width:36px; height:36px; cursor:pointer; font-size:1rem;
+    display:inline-flex; align-items:center; justify-content:center;
+    transition:all .2s; color:var(--text);
+  }
+  .sound-btn:hover { background:var(--yellow); border-color:var(--yellow); }
+
+  .tag { display:inline-block; padding:2px 10px; border-radius:20px; font-size:.75rem; font-weight:700; margin:2px; }
+
+  /* Animated car road */
+  .anim-road-wrap { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:20px; }
+  @media(min-width:600px){ .anim-road-wrap { grid-template-columns:repeat(4,1fr); } }
+
+  .anim-road-card {
+    border-radius:16px; padding:14px 10px;
+    border: 2px solid var(--border); background:var(--card);
+    box-shadow:var(--shadow); text-align:center;
+    cursor:pointer;
+  }
+  .anim-road-card:hover .car-anim { animation-play-state: running; }
+  .anim-road-title { font-weight:800; font-size:.9rem; margin-bottom:4px; }
+  .anim-road-sub { font-size:.75rem; color:#999; margin-bottom:8px; }
+  .anim-road-card svg { width:100%; height:70px; overflow:visible; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="logo"><span>🐼</span> Chinese!</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">🏠</button>
+    <button class="nav-tab" onclick="showPage('learn')">📖 Learn</button>
+    <button class="nav-tab" onclick="showPage('flashcard')">🃏 Flashcard</button>
+    <button class="nav-tab" onclick="showPage('pinyin')">🎵 PinYin</button>
+    <button class="nav-tab" onclick="showPage('exercises')">✏️ ฝึก</button>
+    <button class="nav-tab" onclick="showPage('games')">🎮 Games</button>
+  </div>
+</nav>
+
+<!-- ===================== HOME ===================== -->
+<div id="home" class="page active">
+  <div class="hero">
+    <span class="hero-emoji">🐼</span>
+    <h1>你好!</h1>
+    <p>Let's Learn Chinese!</p>
+    <button class="btn btn-red" onclick="showPage('learn')">🚀 Let's start!</button>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card red" onclick="showPage('learn')">
+      <span class="icon">📖</span>
+      <div class="label">Vocabulary</div>
+      <!-- <div class="sub">ชุดละ 5 คำ</div> -->
+    </div>
+    <div class="menu-card blue" onclick="showPage('flashcard')">
+      <span class="icon">🃏</span>
+      <div class="label">Flashcard</div>
+      <!-- <div class="sub">ฝึกจำคำศัพท์</div> -->
+    </div>
+    <div class="menu-card green" onclick="showPage('pinyin')">
+      <span class="icon">🎵</span>
+      <div class="label">PinYin</div>
+      <!-- <div class="sub">วรรณยุกต์ 4 เสียง</div> -->
+    </div>
+    <div class="menu-card purple" onclick="showPage('games')">
+      <span class="icon">🎮</span>
+      <div class="label">Mini Games</div>
+      <!-- <div class="sub">สนุก & ท้าทาย</div> -->
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LEARN ===================== -->
+<div id="learn" class="page">
+  <div class="page-title">📖 Vocabulary</div>
+  <br>
+  <!-- <div class="page-subtitle">เรียนทีละ 5 คำ ไม่เหนื่อย ไม่กดดัน 😊</div> -->
+
+  <div class="category-pills" id="learn-cats"></div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="set-nav">
+      <button class="btn btn-gray btn-sm" id="prev-set-btn" onclick="changeSet(-1)">◀ ก่อนหน้า</button>
+      <div class="set-info" id="set-info"></div>
+      <button class="btn btn-red btn-sm" id="next-set-btn" onclick="changeSet(1)">ถัดไป ▶</button>
+    </div>
+  </div>
+
+  <div class="learn-words-grid" id="learn-words"></div>
+
+  <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+    <button class="btn btn-blue" onclick="showPage('flashcard')">🃏 ฝึกด้วยแฟลชการ์ด</button>
+    <button class="btn btn-green" onclick="showPage('exercises')">✏️ ทำแบบฝึกหัด</button>
+  </div>
+</div>
+
+<!-- ===================== FLASHCARD ===================== -->
+<div id="flashcard" class="page">
+  <div class="page-title">🃏 แฟลชการ์ด</div>
+  <div class="page-subtitle">คลิกที่การ์ดเพื่อพลิกดูคำแปล</div>
+
+  <div class="fc-category-tabs" id="fc-cats"></div>
+
+  <div class="fc-progress">
+    <span class="fc-count" id="fc-count">0 / 0</span>
+    <div class="progress-bar"><div class="progress-fill" id="fc-progress-fill" style="width:0%"></div></div>
+    <span id="fc-known-count" style="font-weight:700;color:var(--green);">✓ 0</span>
+  </div>
+
+  <div class="flashcard-wrap" id="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard-inner" id="flashcard-inner">
+      <div class="fc-front">
+        <div class="big-char" id="fc-char">你好</div>
+        <div class="hint">👆 คลิกเพื่อดูคำแปล</div>
+      </div>
+      <div class="fc-back">
+        <div class="pinyin-big" id="fc-pinyin">nǐ hǎo</div>
+        <div class="thai-big" id="fc-thai">สวัสดี</div>
+        <div class="tone-info" id="fc-tone"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-actions" id="fc-actions" style="display:none;">
+    <button class="btn unknow-btn" onclick="markCard(false)">🔄 ยังจำไม่ได้</button>
+    <button class="btn know-btn" onclick="markCard(true)">✓ รู้แล้ว!</button>
+  </div>
+
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+    <button class="btn btn-gray btn-sm" onclick="prevCard()">◀ ก่อนหน้า</button>
+    <button class="btn btn-gray btn-sm" onclick="shuffleCards()">🔀 สุ่ม</button>
+    <button class="btn btn-gray btn-sm" onclick="resetFC()">🔄 เริ่มใหม่</button>
+    <button class="btn btn-gray btn-sm" onclick="nextCard()">ถัดไป ▶</button>
+  </div>
+</div>
+
+<!-- ===================== PINYIN ===================== -->
+<div id="pinyin" class="page">
+  <div class="page-title">🎵 พินอิน & วรรณยุกต์</div>
+  <div class="page-subtitle">ภาษาจีนกลางมี 4 วรรณยุกต์ + เสียงเบา</div>
+
+  <!-- STATIC ROAD ILLUSTRATION -->
+  <div class="tone-section">
+    <div class="section-title">🗺️ วรรณยุกต์ 4 เสียง </div>
+    <div class="static-road" id="static-road-grid"></div>
+  </div>
+
+  <!-- ANIMATED CAR -->
+  <div class="tone-section">
+    <div class="section-title">🚗 ดูรถวิ่งตามเสียง <span style="font-size:.85rem;color:#999;">(คลิกเพื่อเล่น)</span></div>
+    <div class="anim-road-wrap" id="anim-roads"></div>
+  </div>
+
+  <!-- TONE CARDS -->
+  <div class="tone-section">
+    <div class="section-title">📌 ข้อมูลวรรณยุกต์</div>
+    <div class="tone-cards" id="tone-cards"></div>
+  </div>
+
+  <!-- PINYIN TABLE -->
+  <div class="tone-section">
+    <div class="section-title">📋 พยัญชนะต้น (声母)</div>
+    <div class="pinyin-table-wrap">
+      <table class="pinyin-table">
+        <thead><tr><th>กลุ่ม</th><th>พยัญชนะ</th><th>วิธีออกเสียง</th><th>ตัวอย่าง</th></tr></thead>
+        <tbody>
+          <tr><td>ริมฝีปาก</td><td class="initial">b p m f</td><td>คล้ายภาษาไทย</td><td>bā (8), māma (แม่)</td></tr>
+          <tr><td>ฟัน</td><td class="initial">d t n l</td><td>คล้ายภาษาไทย</td><td>dà (ใหญ่), nǐ (คุณ)</td></tr>
+          <tr><td>โคนลิ้น</td><td class="initial">g k h</td><td>ก ค ฮ</td><td>gǒu (หมา), hǎo (ดี)</td></tr>
+          <tr><td>ปลายลิ้น-ฟัน</td><td class="initial">j q x</td><td>เสียงคล้าย จ ช ซ (เสียงเบา)</td><td>jiā (บ้าน), xiǎo (เล็ก)</td></tr>
+          <tr><td>ม้วนลิ้น</td><td class="initial">zh ch sh r</td><td>ม้วนลิ้น!</td><td>zhōng (กลาง)</td></tr>
+          <tr><td>ฟัน-ลิ้น</td><td class="initial">z c s</td><td>คล้าย จ ช ส</td><td>zài (อยู่)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tone-section">
+    <div class="section-title">📋 สระ (韵母) พื้นฐาน</div>
+    <div class="pinyin-table-wrap">
+      <table class="pinyin-table">
+        <thead><tr><th>สระ</th><th>เสียง</th><th>ตัวอย่าง</th></tr></thead>
+        <tbody>
+          <tr><td class="final">a</td><td>อา</td><td>māma 妈妈 (แม่)</td></tr>
+          <tr><td class="final">o</td><td>อัว</td><td>bō 波 (คลื่น)</td></tr>
+          <tr><td class="final">e</td><td>เออ</td><td>hē 喝 (ดื่ม)</td></tr>
+          <tr><td class="final">i</td><td>อี</td><td>nǐ 你 (คุณ)</td></tr>
+          <tr><td class="final">u</td><td>อู</td><td>wǒ 我 (ฉัน)</td></tr>
+          <tr><td class="final">ü</td><td>อวี (ปากห่อ)</td><td>yú 鱼 (ปลา)</td></tr>
+          <tr><td class="final">ai</td><td>ไอ</td><td>ài 爱 (รัก)</td></tr>
+          <tr><td class="final">ei</td><td>เอย</td><td>bēi 杯 (แก้ว)</td></tr>
+          <tr><td class="final">ao</td><td>เอา</td><td>māo 猫 (แมว)</td></tr>
+          <tr><td class="final">ou</td><td>โอ</td><td>gǒu 狗 (หมา)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EXERCISES ===================== -->
+<div id="exercises" class="page">
+  <div class="page-title">✏️ แบบฝึกหัด</div>
+  <div class="page-subtitle">ฝึกจำเสียงวรรณยุกต์และคำศัพท์</div>
+
+  <!-- Category filter -->
+  <div style="margin-bottom:16px;">
+    <div style="font-weight:700;color:#888;font-size:.9rem;margin-bottom:8px;">📂 เลือกหมวดหมู่:</div>
+    <div class="category-pills" id="ex-cats"></div>
+  </div>
+
+  <!-- Game tabs -->
+  <div class="exercise-tabs">
+    <button class="ex-tab active" id="ex-tab-tone" onclick="switchEx('tone-select',this)">🎵 เลือกวรรณยุกต์</button>
+    <button class="ex-tab" id="ex-tab-mean" onclick="switchEx('meaning-match',this)">🔤 จับคู่ความหมาย</button>
+    <button class="ex-tab" id="ex-tab-tf" onclick="switchEx('tf-quiz',this)">✓✗ ถูกหรือผิด</button>
+  </div>
+
+  <!-- TONE SELECT -->
+  <div id="ex-tone-select" class="exercise-area active">
+    <div class="score-display">
+      <span>คะแนน:</span>
+      <span class="score-num" id="ts-score">0</span>
+      <span>/</span>
+      <span id="ts-total">0</span>
+      <div class="spacer"></div>
+      <button class="btn btn-gray btn-sm" onclick="initToneSelect()">🔄 รีเซ็ต</button>
+    </div>
+    <div class="quiz-question">
+      <span class="quiz-chinese" id="ts-char">妈</span>
+      <div>
+        <div style="font-size:.85rem;color:#999;">คำนี้เป็นวรรณยุกต์อะไร?</div>
+        <div style="font-weight:700;color:#555;" id="ts-pinyin-hint"></div>
+      </div>
+    </div>
+    <div class="quiz-options" id="ts-options"></div>
+    <button class="btn btn-red" onclick="nextToneQ()">คำถามถัดไป ▶</button>
+  </div>
+
+  <!-- MEANING MATCH -->
+  <div id="ex-meaning-match" class="exercise-area">
+    <div class="score-display">
+      <span>คะแนน:</span>
+      <span class="score-num" id="mm-score">0</span>
+      <span>/</span>
+      <span id="mm-total">0</span>
+      <div class="spacer"></div>
+      <button class="btn btn-gray btn-sm" onclick="initMeaningMatch()">🔄 รีเซ็ต</button>
+    </div>
+    <div class="quiz-question" id="mm-question">
+      <span class="quiz-chinese" id="mm-char">猫</span>
+      <div style="font-size:.85rem;color:#999;">คำนี้หมายความว่าอะไร?</div>
+    </div>
+    <div class="quiz-options" id="mm-options"></div>
+    <button class="btn btn-blue" onclick="nextMeaningQ()">คำถามถัดไป ▶</button>
+  </div>
+
+  <!-- TF QUIZ -->
+  <div id="ex-tf-quiz" class="exercise-area">
+    <div class="score-display">
+      <span>คะแนน:</span>
+      <span class="score-num" id="tf-score">0</span>
+      <span>/</span>
+      <span id="tf-total">0</span>
+      <div class="spacer"></div>
+      <button class="btn btn-gray btn-sm" onclick="initTF()">🔄 รีเซ็ต</button>
+    </div>
+    <div class="tf-word">
+      <div class="zh" id="tf-char">猫</div>
+      <div class="meaning" id="tf-meaning-shown">= แมว?</div>
+    </div>
+    <div class="tf-btns">
+      <button class="tf-btn tf-correct" onclick="answerTF(true)">✓</button>
+      <button class="tf-btn tf-wrong" onclick="answerTF(false)">✗</button>
+    </div>
+    <div class="tf-result" id="tf-result" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===================== GAMES ===================== -->
+<div id="games" class="page">
+  <div class="page-title">🎮 มินิเกม</div>
+
+  <div class="game-mode-banner">
+    <span class="mode-label">โหมด:</span>
+    <button class="mode-btn school" id="mode-school-btn" onclick="setMode('school')">🏫 โหมดเรียน</button>
+    <button class="mode-btn home inactive" id="mode-home-btn" onclick="setMode('home')">🏠 โหมดฝึก</button>
+    <div class="spacer"></div>
+    <span id="mode-desc" style="font-size:.85rem;color:#888;">ไม่มีตัวจับเวลา เน้นความเข้าใจ</span>
+  </div>
+
+  <!-- GAME SELECT -->
+  <div id="game-select">
+    <div style="margin-bottom:16px;">
+      <div style="font-weight:700;color:#888;font-size:.9rem;margin-bottom:8px;">📂 เลือกหมวดหมู่:</div>
+      <div class="category-pills" id="game-cats"></div>
+    </div>
+    <div class="game-cards-grid">
+      <div class="game-card" onclick="startGame('memory')">
+        <div class="g-icon">🃏</div>
+        <div class="g-name">Memory Match</div>
+        <div class="g-desc">จับคู่ตัวจีนกับคำแปล</div>
+      </div>
+      <div class="game-card" onclick="startGame('tf')">
+        <div class="g-icon">✓✗</div>
+        <div class="g-name">ถูกหรือผิด?</div>
+        <div class="g-desc">ตัดสินใจให้เร็ว!</div>
+      </div>
+      <div class="game-card" onclick="startGame('fill')">
+        <div class="g-icon">🔤</div>
+        <div class="g-name">เติมพินอิน</div>
+        <div class="g-desc">เลือกพินอินให้ถูก</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY GAME -->
+  <div id="game-memory" class="game-area">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="btn btn-gray btn-sm" onclick="backToGames()">◀ กลับ</button>
+      <strong>Memory Match</strong>
+      <div class="spacer"></div>
+      <span id="mem-score-disp" style="font-weight:700;">✓ 0 คู่</span>
+      <div id="mem-timer-wrap" style="display:none;">
+        <span class="timer-display" id="mem-timer">60</span>
+        <span style="font-size:.85rem;color:#999;">วินาที</span>
+      </div>
+    </div>
+    <div class="timer-bar" id="mem-timer-bar" style="display:none;"><div class="timer-fill" id="mem-timer-fill" style="width:100%"></div></div>
+    <div class="match-grid" id="mem-grid"></div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-orange btn-sm" onclick="initMemory()">🔄 เล่นใหม่</button>
+    </div>
+  </div>
+
+  <!-- TF GAME -->
+  <div id="game-tf" class="game-area">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="btn btn-gray btn-sm" onclick="backToGames()">◀ กลับ</button>
+      <strong>ถูกหรือผิด?</strong>
+      <div class="spacer"></div>
+      <span id="gtf-score-disp" style="font-weight:700;">0 / 0</span>
+      <div id="gtf-timer-wrap" style="display:none;">
+        <span class="timer-display" id="gtf-timer">60</span>s
+      </div>
+    </div>
+    <div class="timer-bar" id="gtf-timer-bar" style="display:none;"><div class="timer-fill" id="gtf-timer-fill" style="width:100%"></div></div>
+    <div class="tf-word">
+      <div class="zh" id="gtf-char"></div>
+      <div class="meaning" id="gtf-meaning"></div>
+    </div>
+    <div class="tf-btns">
+      <button class="tf-btn tf-correct" onclick="gameTF(true)">✓</button>
+      <button class="tf-btn tf-wrong" onclick="gameTF(false)">✗</button>
+    </div>
+    <div class="tf-result" id="gtf-result" style="display:none;"></div>
+  </div>
+
+  <!-- FILL GAME -->
+  <div id="game-fill" class="game-area">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="btn btn-gray btn-sm" onclick="backToGames()">◀ กลับ</button>
+      <strong>เติมพินอิน</strong>
+      <div class="spacer"></div>
+      <span id="fill-score-disp" style="font-weight:700;">0 / 0</span>
+      <div id="fill-timer-wrap" style="display:none;">
+        <span class="timer-display" id="fill-timer">60</span>s
+      </div>
+    </div>
+    <div class="timer-bar" id="fill-timer-bar" style="display:none;"><div class="timer-fill" id="fill-timer-fill" style="width:100%"></div></div>
+    <div class="quiz-question">
+      <span class="quiz-chinese" id="fill-char"></span>
+      <div>
+        <div id="fill-thai" style="font-weight:700;"></div>
+        <div style="font-size:.8rem;color:#999;">เลือกพินอินที่ถูกต้อง</div>
+      </div>
+    </div>
+    <div class="quiz-options" id="fill-options"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="game-result" class="game-area">
+    <div class="result-screen">
+      <div class="result-emoji" id="res-emoji">🎉</div>
+      <div class="result-score" id="res-score"></div>
+      <div class="result-msg" id="res-msg"></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="backToGames()">🎮 เล่นเกมอื่น</button>
+        <button class="btn btn-green" id="res-replay-btn">🔄 เล่นอีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const VOCAB = {
+  greetings: {
+    label: '👋 ทักทาย', color: '#FF4757',
+    words: [
+      { zh:'你好', py:'nǐ hǎo', th:'สวัสดี', tone:'2,3' },
+      { zh:'再见', py:'zài jiàn', th:'ลาก่อน', tone:'4,4' },
+      { zh:'谢谢', py:'xiè xie', th:'ขอบคุณ', tone:'4,0' },
+      { zh:'对不起', py:'duì bu qǐ', th:'ขอโทษ', tone:'4,0,3' },
+      { zh:'没关系', py:'méi guān xi', th:'ไม่เป็นไร', tone:'2,1,0' },
+      { zh:'请问', py:'qǐng wèn', th:'ขอถามหน่อย', tone:'3,4' },
+      { zh:'好的', py:'hǎo de', th:'โอเค/ดีเลย', tone:'3,0' },
+      { zh:'不好意思', py:'bù hǎo yì si', th:'รบกวนหน่อย/ขอโทษ', tone:'4,3,4,0' },
+      { zh:'早上好', py:'zǎo shang hǎo', th:'อรุณสวัสดิ์', tone:'3,0,3' },
+      { zh:'晚上好', py:'wǎn shang hǎo', th:'สวัสดีตอนเย็น', tone:'3,0,3' },
+    ]
+  },
+  numbers: {
+    label: '🔢 ตัวเลข', color: '#4D96FF',
+    words: [
+      { zh:'一', py:'yī', th:'หนึ่ง', tone:'1' },
+      { zh:'二', py:'èr', th:'สอง', tone:'4' },
+      { zh:'三', py:'sān', th:'สาม', tone:'1' },
+      { zh:'四', py:'sì', th:'สี่', tone:'4' },
+      { zh:'五', py:'wǔ', th:'ห้า', tone:'3' },
+      { zh:'六', py:'liù', th:'หก', tone:'4' },
+      { zh:'七', py:'qī', th:'เจ็ด', tone:'1' },
+      { zh:'八', py:'bā', th:'แปด', tone:'1' },
+      { zh:'九', py:'jiǔ', th:'เก้า', tone:'3' },
+      { zh:'十', py:'shí', th:'สิบ', tone:'2' },
+    ]
+  },
+  animals: {
+    label: '🐾 สัตว์', color: '#6BCB77',
+    words: [
+      { zh:'猫', py:'māo', th:'แมว', tone:'1' },
+      { zh:'狗', py:'gǒu', th:'หมา', tone:'3' },
+      { zh:'鱼', py:'yú', th:'ปลา', tone:'2' },
+      { zh:'鸟', py:'niǎo', th:'นก', tone:'3' },
+      { zh:'马', py:'mǎ', th:'ม้า', tone:'3' },
+      { zh:'兔子', py:'tù zi', th:'กระต่าย', tone:'4,0' },
+      { zh:'熊猫', py:'xióng māo', th:'แพนด้า', tone:'2,1' },
+      { zh:'大象', py:'dà xiàng', th:'ช้าง', tone:'4,4' },
+      { zh:'老虎', py:'lǎo hǔ', th:'เสือ', tone:'3,3' },
+      { zh:'猴子', py:'hóu zi', th:'ลิง', tone:'2,0' },
+    ]
+  },
+  family: {
+    label: '👨‍👩‍👧 ครอบครัว', color: '#FF6B9D',
+    words: [
+      { zh:'爸爸', py:'bà ba', th:'พ่อ', tone:'4,0' },
+      { zh:'妈妈', py:'māma', th:'แม่', tone:'1,0' },
+      { zh:'哥哥', py:'gēge', th:'พี่ชาย', tone:'1,0' },
+      { zh:'姐姐', py:'jiějie', th:'พี่สาว', tone:'3,0' },
+      { zh:'弟弟', py:'dìdi', th:'น้องชาย', tone:'4,0' },
+      { zh:'妹妹', py:'mèimei', th:'น้องสาว', tone:'4,0' },
+      { zh:'爷爷', py:'yéye', th:'ปู่', tone:'2,0' },
+      { zh:'奶奶', py:'nǎinai', th:'ย่า', tone:'3,0' },
+      { zh:'老师', py:'lǎo shī', th:'ครู', tone:'3,1' },
+      { zh:'朋友', py:'péng yǒu', th:'เพื่อน', tone:'2,3' },
+    ]
+  },
+  colors: {
+    label: '🎨 สี', color: '#C77DFF',
+    words: [
+      { zh:'红色', py:'hóng sè', th:'สีแดง', tone:'2,4' },
+      { zh:'蓝色', py:'lán sè', th:'สีน้ำเงิน', tone:'2,4' },
+      { zh:'绿色', py:'lǜ sè', th:'สีเขียว', tone:'4,4' },
+      { zh:'黄色', py:'huáng sè', th:'สีเหลือง', tone:'2,4' },
+      { zh:'白色', py:'bái sè', th:'สีขาว', tone:'2,4' },
+      { zh:'黑色', py:'hēi sè', th:'สีดำ', tone:'1,4' },
+      { zh:'粉红色', py:'fěn hóng sè', th:'สีชมพู', tone:'3,2,4' },
+      { zh:'橙色', py:'chéng sè', th:'สีส้ม', tone:'2,4' },
+      { zh:'紫色', py:'zǐ sè', th:'สีม่วง', tone:'3,4' },
+      { zh:'棕色', py:'zōng sè', th:'สีน้ำตาล', tone:'1,4' },
+    ]
+  },
+  food: {
+    label: '🍜 อาหาร', color: '#FF6B35',
+    words: [
+      { zh:'饭', py:'fàn', th:'ข้าว', tone:'4' },
+      { zh:'水', py:'shuǐ', th:'น้ำ', tone:'3' },
+      { zh:'面条', py:'miàn tiáo', th:'บะหมี่', tone:'4,2' },
+      { zh:'包子', py:'bāo zi', th:'ซาลาเปา', tone:'1,0' },
+      { zh:'饺子', py:'jiǎo zi', th:'เกี๊ยว', tone:'3,0' },
+      { zh:'茶', py:'chá', th:'ชา', tone:'2' },
+      { zh:'苹果', py:'píng guǒ', th:'แอปเปิ้ล', tone:'2,3' },
+      { zh:'香蕉', py:'xiāng jiāo', th:'กล้วย', tone:'1,1' },
+      { zh:'牛奶', py:'niú nǎi', th:'นม', tone:'2,3' },
+      { zh:'鸡蛋', py:'jī dàn', th:'ไข่ไก่', tone:'1,4' },
+    ]
+  }
+};
+
+const ALL_WORDS = Object.values(VOCAB).flatMap(c => c.words.map(w => ({...w, cat: c.label})));
+
+const TONE_INFO = [
+  { n:1, name:'วรรณยุกต์ที่ 1', mark:'ˉ', desc:'เสียงสูง คงที่ เหมือนร้องเพลงโน้ต', ex:'妈 (mā)', symbol:'ā', color:'#4D96FF', road:'flat-high', emoji:'➡️', roadDesc:'ถนนตรงระดับสูง' },
+  { n:2, name:'วรรณยุกต์ที่ 2', mark:'ˊ', desc:'เสียงขึ้น เหมือนถามว่า "อ้าว?"', ex:'麻 (má)', symbol:'á', color:'#6BCB77', road:'rising', emoji:'↗️', roadDesc:'ขึ้นเนินสูง' },
+  { n:3, name:'วรรณยุกต์ที่ 3', mark:'ˇ', desc:'เสียงลงแล้วขึ้น เหมือนพูดว่า "อ๋อ!"', ex:'马 (mǎ)', symbol:'ǎ', color:'#FFD93D', road:'dip', emoji:'↘️↗️', roadDesc:'ลงเนินแล้วขึ้นใหม่' },
+  { n:4, name:'วรรณยุกต์ที่ 4', mark:'ˋ', desc:'เสียงลงแรง เหมือนพูดโกรธ "นี่!"', ex:'骂 (mà)', symbol:'à', color:'#FF4757', road:'falling', emoji:'↘️', roadDesc:'ลงเนินชันเร็ว' },
+  { n:0, name:'เสียงเบา (轻声)', mark:'', desc:'ออกเสียงเบาๆ สั้นๆ ไม่มีวรรณยุกต์', ex:'吗 (ma)', symbol:'a', color:'#888', road:'short', emoji:'•', roadDesc:'ทางสั้นๆ ราบเรียบ' },
+];
+
+// ==================== STATE ====================
+let currentPage = 'home';
+let learnCat = 'greetings';
+let learnSet = 0;
+let fcCat = 'all';
+let fcCards = [];
+let fcIdx = 0;
+let fcKnown = new Set();
+let fcFlipped = false;
+
+let gameMode = 'school'; // school | home
+let currentGame = null;
+let gameScore = 0;
+let gameTotal = 0;
+let gameTimer = null;
+let gameTimeLeft = 0;
+
+// Exercise state
+let tsScore=0, tsTotal=0, tsCurrentWord=null;
+let mmScore=0, mmTotal=0, mmCurrentWord=null;
+let tfScore=0, tfTotal=0, tfCurrentWord=null, tfCurrentCorrect=false;
+let tfLock=false;
+
+// ==================== NAVIGATION ====================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const pages = ['home','learn','flashcard','pinyin','exercises','games'];
+  const idx = pages.indexOf(id);
+  if(idx>=0) tabs[idx].classList.add('active');
+
+  if(id==='learn') initLearn();
+  if(id==='flashcard') initFC();
+  if(id==='pinyin') initPinyin();
+  if(id==='exercises') { initToneSelect(); initMeaningMatch(); initTF(); }
+}
+
+// ==================== LEARN ====================
+function initLearn() {
+  const cats = document.getElementById('learn-cats');
+  cats.innerHTML = '';
+  Object.entries(VOCAB).forEach(([key,val]) => {
+    const pill = document.createElement('button');
+    pill.className = 'pill' + (key===learnCat?' active':'');
+    pill.textContent = val.label;
+    pill.onclick = ()=>{ learnCat=key; learnSet=0; document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); pill.classList.add('active'); renderLearnWords(); };
+    cats.appendChild(pill);
+  });
+  renderLearnWords();
+}
+
+function renderLearnWords() {
+  const words = VOCAB[learnCat].words;
+  const sets = Math.ceil(words.length/5);
+  const start = learnSet*5;
+  const setWords = words.slice(start, start+5);
+
+  document.getElementById('set-info').textContent = `ชุดที่ ${learnSet+1} จาก ${sets}`;
+  document.getElementById('prev-set-btn').disabled = learnSet===0;
+  document.getElementById('next-set-btn').disabled = learnSet>=sets-1;
+
+  const grid = document.getElementById('learn-words');
+  grid.innerHTML = '';
+  setWords.forEach(w=>{
+    const tile = document.createElement('div');
+    tile.className='word-tile';
+    tile.innerHTML=`
+      <span class="chinese">${w.zh}</span>
+      <div class="pinyin">${w.py}</div>
+      <div class="thai">${w.th}</div>
+      <span class="tone-badge" style="background:#FFE5E8;color:#FF4757;">วรรณยุกต์ ${w.tone}</span>
+    `;
+    tile.onclick=()=>speak(w.zh);
+    grid.appendChild(tile);
+  });
+}
+
+function changeSet(dir) {
+  const words = VOCAB[learnCat].words;
+  const sets = Math.ceil(words.length/5);
+  learnSet = Math.max(0, Math.min(sets-1, learnSet+dir));
+  renderLearnWords();
+}
+
+// ==================== FLASHCARD ====================
+function initFC() {
+  const cats = document.getElementById('fc-cats');
+  cats.innerHTML = '';
+  const allTab = document.createElement('button');
+  allTab.className='fc-tab'+(fcCat==='all'?' active':'');
+  allTab.textContent='🗂️ ทั้งหมด';
+  allTab.onclick=()=>{ fcCat='all'; document.querySelectorAll('.fc-tab').forEach(t=>t.classList.remove('active')); allTab.classList.add('active'); loadFC(); };
+  cats.appendChild(allTab);
+  Object.entries(VOCAB).forEach(([key,val])=>{
+    const tab = document.createElement('button');
+    tab.className='fc-tab'+(key===fcCat?' active':'');
+    tab.textContent=val.label;
+    tab.onclick=()=>{ fcCat=key; document.querySelectorAll('.fc-tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); loadFC(); };
+    cats.appendChild(tab);
+  });
+  loadFC();
+}
+
+function loadFC() {
+  fcCards = fcCat==='all' ? [...ALL_WORDS] : VOCAB[fcCat].words.map(w=>({...w}));
+  fcIdx=0; fcKnown=new Set(); fcFlipped=false;
+  renderFC();
+}
+
+function renderFC() {
+  if(!fcCards.length) return;
+  const w=fcCards[fcIdx];
+  document.getElementById('fc-char').textContent=w.zh;
+  document.getElementById('fc-pinyin').textContent=w.py;
+  document.getElementById('fc-thai').textContent=w.th;
+  document.getElementById('fc-tone').textContent='วรรณยุกต์: '+w.tone;
+  document.getElementById('fc-count').textContent=`${fcIdx+1} / ${fcCards.length}`;
+  document.getElementById('fc-known-count').textContent=`✓ ${fcKnown.size}`;
+  document.getElementById('fc-progress-fill').style.width=((fcIdx+1)/fcCards.length*100)+'%';
+  const wrap=document.getElementById('flashcard-wrap');
+  wrap.classList.remove('flipped');
+  fcFlipped=false;
+  document.getElementById('fc-actions').style.display='none';
+}
+
+function flipCard() {
+  const wrap=document.getElementById('flashcard-wrap');
+  fcFlipped=!fcFlipped;
+  if(fcFlipped){ wrap.classList.add('flipped'); document.getElementById('fc-actions').style.display='flex'; }
+  else { wrap.classList.remove('flipped'); document.getElementById('fc-actions').style.display='none'; }
+}
+
+function markCard(know) {
+  if(know) fcKnown.add(fcIdx);
+  else fcKnown.delete(fcIdx);
+  nextCard();
+}
+
+function nextCard() { fcIdx=(fcIdx+1)%fcCards.length; renderFC(); }
+function prevCard() { fcIdx=(fcIdx-1+fcCards.length)%fcCards.length; renderFC(); }
+function shuffleCards() { fcCards.sort(()=>Math.random()-.5); fcIdx=0; renderFC(); }
+function resetFC() { fcKnown=new Set(); fcIdx=0; renderFC(); }
+
+// ==================== PINYIN ====================
+function initPinyin() {
+  // Static road
+  const sg = document.getElementById('static-road-grid');
+  sg.innerHTML = '';
+  const roadShapes = [
+    { n:1, desc:'ทางตรงระดับสูง', svg: `<svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="34" x2="90" y2="34" stroke="#4D96FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="6,3"/>
+      <text x="10" y="46" font-size="8" fill="#888">เริ่ม</text><text x="78" y="46" font-size="8" fill="#888">จบ</text>
+      <text x="10" y="28" font-size="16" style="transform-origin:18px 22px">🚗</text>
+    </svg>`, color:'#4D96FF', label:'เสียงที่ 1 (ā)', emoji:'➡️' },
+    { n:2, desc:'ขึ้นเนิน', svg: `<svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,42 Q50,42 90,12" stroke="#6BCB77" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="10" y="48" font-size="8" fill="#888">เริ่ม</text><text x="72" y="12" font-size="8" fill="#6BCB77">สูง</text>
+      <text x="8" y="38" font-size="16">🚗</text>
+    </svg>`, color:'#6BCB77', label:'เสียงที่ 2 (á)', emoji:'↗️' },
+    { n:3, desc:'ลงแล้วขึ้น', svg: `<svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,12 Q40,44 55,40 Q70,36 90,10" stroke="#FFB300" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="8" y="12" font-size="8" fill="#888">สูง</text><text x="44" y="50" font-size="8" fill="#888">ต่ำ</text><text x="78" y="12" font-size="8" fill="#FFB300">ขึ้น</text>
+      <text x="8" y="22" font-size="16">🚗</text>
+    </svg>`, color:'#FFB300', label:'เสียงที่ 3 (ǎ)', emoji:'↘️↗️' },
+    { n:4, desc:'ลงชัน', svg: `<svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,10 Q50,20 90,44" stroke="#FF4757" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="10" y="10" font-size="8" fill="#888">สูง</text><text x="72" y="50" font-size="8" fill="#FF4757">ต่ำ</text>
+      <text x="8" y="20" font-size="16">🚗</text>
+    </svg>`, color:'#FF4757', label:'เสียงที่ 4 (à)', emoji:'↘️' },
+  ];
+  roadShapes.forEach(r=>{
+    const div=document.createElement('div');
+    div.className='road-static-item';
+    div.innerHTML=`<div class="rs-label" style="color:${r.color}">${r.emoji} ${r.label}</div>
+    ${r.svg}
+    <div style="font-size:.75rem;color:#999;margin-top:4px;">${r.desc}</div>`;
+    sg.appendChild(div);
+  });
+
+  // Animated roads
+  const ar = document.getElementById('anim-roads');
+  ar.innerHTML = '';
+  const animData = [
+    { n:1, color:'#4D96FF', label:'เสียงที่ 1', sub:'ā — ทางตรงสูง', path:'M 10,35 L 130,35', carStart:10, emoji:'🚗' },
+    { n:2, color:'#6BCB77', label:'เสียงที่ 2', sub:'á — ขึ้นเนิน', path:'M 10,50 Q 70,50 130,10', carStart:10, emoji:'🚗' },
+    { n:3, color:'#FFB300', label:'เสียงที่ 3', sub:'ǎ — ลงแล้วขึ้น', path:'M 10,15 Q 50,55 70,50 Q 100,45 130,10', carStart:10, emoji:'🚗' },
+    { n:4, color:'#FF4757', label:'เสียงที่ 4', sub:'à — ลงชัน', path:'M 10,10 Q 70,20 130,55', carStart:10, emoji:'🚗' },
+  ];
+  animData.forEach((d,i)=>{
+    const card=document.createElement('div');
+    card.className='anim-road-card';
+    card.innerHTML=`
+      <div class="anim-road-title" style="color:${d.color}">${d.label}</div>
+      <div class="anim-road-sub">${d.sub}</div>
+      <svg viewBox="0 0 140 65" id="road-svg-${i}">
+        <path d="${d.path}" stroke="${d.color}" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4,3" opacity="0.5"/>
+        <path id="road-track-${i}" d="${d.path}" stroke="${d.color}" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text id="road-car-${i}" font-size="18" text-anchor="middle">🚗</text>
+      </svg>
+      <div style="font-size:.75rem;color:#999;margin-top:4px;">คลิกเพื่อเล่น</div>
+    `;
+    card.onclick=()=>animateCar(i, d.path, d.color);
+    ar.appendChild(card);
+  });
+
+  // Tone cards
+  const tc = document.getElementById('tone-cards');
+  tc.innerHTML='';
+  TONE_INFO.forEach(t=>{
+    const card=document.createElement('div');
+    card.className=`tone-card t${t.n}`;
+    card.innerHTML=`
+      <div class="tone-num" style="color:${t.color}">${t.n===0?'0':t.n}${t.emoji}</div>
+      <div class="tone-name">${t.name}</div>
+      <div style="font-size:2rem;margin:6px 0;">${t.symbol}</div>
+      <div class="tone-desc">${t.desc}</div>
+      <div class="tone-example">${t.ex}</div>
+    `;
+    tc.appendChild(card);
+  });
+}
+
+function animateCar(idx, pathStr, color) {
+  const car = document.getElementById(`road-car-${idx}`);
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d', pathStr);
+  path.setAttribute('fill','none');
+  const len = path.getTotalLength();
+  const duration = 2200;
+  const start = performance.now();
+  function frame(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed/duration, 1);
+    const eased = progress < 0.5 ? 2*progress*progress : -1+(4-2*progress)*progress;
+    const pt = path.getPointAtLength(eased * len);
+    // position car so emoji center tracks the path, facing right (no mirror needed for emoji)
+    car.setAttribute('x', pt.x - 9);
+    car.setAttribute('y', pt.y - 16);
+    if(progress < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ==================== EXERCISES ====================
+function switchEx(id) {
+  document.querySelectorAll('.exercise-area').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.ex-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ex-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Tone Select
+const TONE_WORDS = [
+  {zh:'妈',py:'māo',th:'แม่',tone:1},{zh:'麻',py:'má',th:'งา/ชา',tone:2},
+  {zh:'马',py:'mǎ',th:'ม้า',tone:3},{zh:'骂',py:'mà',th:'ด่า',tone:4},
+  {zh:'猫',py:'māo',th:'แมว',tone:1},{zh:'没',py:'méi',th:'ไม่มี',tone:2},
+  {zh:'美',py:'měi',th:'สวย',tone:3},{zh:'妹',py:'mèi',th:'น้องสาว',tone:4},
+  {zh:'书',py:'shū',th:'หนังสือ',tone:1},{zh:'学',py:'xué',th:'เรียน',tone:2},
+  {zh:'我',py:'wǒ',th:'ฉัน',tone:3},{zh:'是',py:'shì',th:'คือ',tone:4},
+  {zh:'他',py:'tā',th:'เขา',tone:1},{zh:'来',py:'lái',th:'มา',tone:2},
+  {zh:'好',py:'hǎo',th:'ดี',tone:3},{zh:'大',py:'dà',th:'ใหญ่',tone:4},
+];
+
+function initToneSelect() {
+  tsScore=0; tsTotal=0;
+  document.getElementById('ts-score').textContent=0;
+  document.getElementById('ts-total').textContent=0;
+  nextToneQ();
+}
+
+function nextToneQ() {
+  const w = TONE_WORDS[Math.floor(Math.random()*TONE_WORDS.length)];
+  tsCurrentWord = w;
+  document.getElementById('ts-char').textContent=w.zh;
+  document.getElementById('ts-pinyin-hint').textContent='พินอิน: '+w.py;
+  const opts = document.getElementById('ts-options');
+  opts.innerHTML='';
+  [1,2,3,4].forEach(t=>{
+    const tInfo = TONE_INFO.find(x=>x.n===t);
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.innerHTML=`<span style="font-size:1.3rem">${tInfo.emoji}</span> วรรณยุกต์ ${t}<br><small style="font-weight:400">${tInfo.desc.split(' ').slice(0,4).join(' ')}...</small>`;
+    btn.onclick=()=>{
+      tsTotal++;
+      document.getElementById('ts-total').textContent=tsTotal;
+      if(t===w.tone){ tsScore++; document.getElementById('ts-score').textContent=tsScore; btn.classList.add('correct'); showConfetti(); }
+      else { btn.classList.add('wrong'); opts.querySelectorAll('.quiz-opt').forEach(b=>{ if(parseInt(b.dataset.t)===w.tone) b.classList.add('correct'); }); }
+      opts.querySelectorAll('.quiz-opt').forEach(b=>b.style.pointerEvents='none');
+    };
+    btn.dataset.t=t;
+    opts.appendChild(btn);
+  });
+}
+
+// Meaning Match
+function initMeaningMatch() { mmScore=0; mmTotal=0; document.getElementById('mm-score').textContent=0; document.getElementById('mm-total').textContent=0; nextMeaningQ(); }
+
+function nextMeaningQ() {
+  const correct = ALL_WORDS[Math.floor(Math.random()*ALL_WORDS.length)];
+  mmCurrentWord=correct;
+  document.getElementById('mm-char').textContent=correct.zh;
+  const wrongs = ALL_WORDS.filter(w=>w.th!==correct.th).sort(()=>Math.random()-.5).slice(0,3);
+  const choices=[correct,...wrongs].sort(()=>Math.random()-.5);
+  const opts=document.getElementById('mm-options');
+  opts.innerHTML='';
+  choices.forEach(w=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=w.th;
+    btn.onclick=()=>{
+      mmTotal++;
+      document.getElementById('mm-total').textContent=mmTotal;
+      if(w===correct){ mmScore++; document.getElementById('mm-score').textContent=mmScore; btn.classList.add('correct'); showConfetti(); }
+      else { btn.classList.add('wrong'); opts.querySelectorAll('.quiz-opt').forEach(b=>{ if(b.textContent===correct.th) b.classList.add('correct'); }); }
+      opts.querySelectorAll('.quiz-opt').forEach(b=>b.style.pointerEvents='none');
+    };
+    opts.appendChild(btn);
+  });
+}
+
+// TF Exercise
+function initTF() { tfScore=0; tfTotal=0; document.getElementById('tf-score').textContent=0; document.getElementById('tf-total').textContent=0; nextTF(); }
+
+function nextTF() {
+  tfLock=false;
+  document.getElementById('tf-result').style.display='none';
+  const w=ALL_WORDS[Math.floor(Math.random()*ALL_WORDS.length)];
+  tfCurrentWord=w;
+  const isCorrect=Math.random()>.4;
+  tfCurrentCorrect=isCorrect;
+  let shownMeaning;
+  if(isCorrect) shownMeaning=w.th;
+  else {
+    const other=ALL_WORDS.filter(x=>x.th!==w.th);
+    shownMeaning=other[Math.floor(Math.random()*other.length)].th;
+  }
+  document.getElementById('tf-char').textContent=w.zh;
+  document.getElementById('tf-meaning-shown').textContent='= '+shownMeaning+' ?';
+}
+
+function answerTF(answer) {
+  if(tfLock) return;
+  tfLock=true;
+  tfTotal++;
+  document.getElementById('tf-total').textContent=tfTotal;
+  const correct=(answer===tfCurrentCorrect);
+  const res=document.getElementById('tf-result');
+  if(correct){ tfScore++; document.getElementById('tf-score').textContent=tfScore; res.textContent='✓ ถูกต้อง! 🎉'; res.className='tf-result ok'; showConfetti(); }
+  else { res.textContent=`✗ ผิด! ${tfCurrentWord.zh} แปลว่า "${tfCurrentWord.th}"`; res.className='tf-result bad'; }
+  res.style.display='block';
+  setTimeout(nextTF, 1500);
+}
+
+// ==================== GAMES ====================
+function setMode(m) {
+  gameMode=m;
+  document.getElementById('mode-school-btn').className='mode-btn '+(m==='school'?'school':'inactive');
+  document.getElementById('mode-home-btn').className='mode-btn '+(m==='home'?'home':'inactive');
+  document.getElementById('mode-desc').textContent=m==='school'?'ไม่มีตัวจับเวลา เน้นความเข้าใจ':'มีตัวจับเวลา 60 วินาที ท้าทายตัวเอง!';
+}
+
+function showGameArea(id) {
+  document.getElementById('game-select').style.display='none';
+  document.querySelectorAll('.game-area').forEach(g=>g.classList.remove('active'));
+  document.getElementById('game-'+id).classList.add('active');
+  currentGame=id;
+}
+
+function backToGames() {
+  clearInterval(gameTimer);
+  document.getElementById('game-select').style.display='block';
+  document.querySelectorAll('.game-area').forEach(g=>g.classList.remove('active'));
+  currentGame=null;
+}
+
+function showResult(score,total,replayFn) {
+  clearInterval(gameTimer);
+  const pct=total>0?Math.round(score/total*100):0;
+  document.getElementById('game-select').style.display='none';
+  document.querySelectorAll('.game-area').forEach(g=>g.classList.remove('active'));
+  document.getElementById('game-result').classList.add('active');
+  document.getElementById('res-score').textContent=`${score} / ${total}`;
+  document.getElementById('res-emoji').textContent = pct>=80?'🏆':pct>=50?'😊':'💪';
+  document.getElementById('res-msg').textContent = pct>=80?'เก่งมาก! สุดยอดเลย! 🌟':pct>=50?'ดีมาก! ฝึกต่อไปนะ':'ไม่เป็นไร! ลองอีกครั้งนะ';
+  document.getElementById('res-replay-btn').onclick=replayFn;
+  if(pct>=80) showConfetti();
+}
+
+// -- MEMORY GAME --
+let memPairs=[], memSelected=[], memMatched=0, memTotalPairs=0;
+function startGame(id) {
+  if(id==='memory') initMemory();
+  else if(id==='tf') initGameTF();
+  else if(id==='fill') initFill();
+  showGameArea(id);
+}
+
+function initMemory() {
+  memMatched=0; memSelected=[];
+  const words=ALL_WORDS.sort(()=>Math.random()-.5).slice(0,6);
+  memTotalPairs=words.length;
+  const pairs=[...words.map(w=>({id:Math.random(),val:w.zh,type:'zh',word:w})),
+               ...words.map(w=>({id:Math.random(),val:w.th,type:'th',word:w}))];
+  pairs.sort(()=>Math.random()-.5);
+  memPairs=pairs;
+
+  document.getElementById('mem-score-disp').textContent='✓ 0 คู่';
+  const useTimer=gameMode==='home';
+  document.getElementById('mem-timer-wrap').style.display=useTimer?'flex':'none';
+  document.getElementById('mem-timer-bar').style.display=useTimer?'block':'none';
+
+  renderMemGrid();
+
+  if(useTimer) {
+    gameTimeLeft=60;
+    document.getElementById('mem-timer').textContent=gameTimeLeft;
+    clearInterval(gameTimer);
+    gameTimer=setInterval(()=>{
+      gameTimeLeft--;
+      document.getElementById('mem-timer').textContent=gameTimeLeft;
+      document.getElementById('mem-timer-fill').style.width=(gameTimeLeft/60*100)+'%';
+      if(gameTimeLeft<=0){ clearInterval(gameTimer); showResult(memMatched,memTotalPairs,initMemory); }
+    },1000);
+  }
+}
+
+function renderMemGrid() {
+  const grid=document.getElementById('mem-grid');
+  grid.innerHTML='';
+  memPairs.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='match-card';
+    const isZh=p.type==='zh';
+    card.innerHTML=isZh?`<span class="zh">${p.val}</span>`:p.val;
+    card.dataset.i=i;
+    card.onclick=()=>selectMem(i);
+    if(p.matched) card.classList.add('matched');
+    grid.appendChild(card);
+  });
+}
+
+function selectMem(i) {
+  const p=memPairs[i];
+  if(p.matched) return;
+  if(memSelected.includes(i)) return;
+  if(memSelected.length>=2) return;
+
+  const cards=document.querySelectorAll('.match-card');
+  cards[i].classList.add('selected');
+  memSelected.push(i);
+
+  if(memSelected.length===2) {
+    const a=memPairs[memSelected[0]], b=memPairs[memSelected[1]];
+    const match=(a.type!==b.type)&&(a.word.zh===b.word.zh);
+    setTimeout(()=>{
+      if(match){
+        memPairs[memSelected[0]].matched=true;
+        memPairs[memSelected[1]].matched=true;
+        memMatched++;
+        document.getElementById('mem-score-disp').textContent=`✓ ${memMatched} คู่`;
+        renderMemGrid();
+        if(memMatched===memTotalPairs) showResult(memMatched,memTotalPairs,initMemory);
+      } else {
+        cards[memSelected[0]].classList.add('wrong-shake');
+        cards[memSelected[1]].classList.add('wrong-shake');
+        setTimeout(()=>{ cards[memSelected[0]].classList.remove('selected','wrong-shake'); cards[memSelected[1]].classList.remove('selected','wrong-shake'); },500);
+      }
+      memSelected=[];
+    },600);
+  }
+}
+
+// -- TF GAME --
+let gtfWords=[], gtfIdx=0, gtfScore=0, gtfCorrect=false;
+function initGameTF() {
+  gtfScore=0; gtfIdx=0;
+  document.getElementById('gtf-score-disp').textContent='0 / 0';
+  document.getElementById('gtf-result').style.display='none';
+  const useTimer=gameMode==='home';
+  document.getElementById('gtf-timer-wrap').style.display=useTimer?'flex':'none';
+  document.getElementById('gtf-timer-bar').style.display=useTimer?'block':'none';
+  gtfWords=ALL_WORDS.sort(()=>Math.random()-.5).slice(0,20);
+  nextGameTF();
+  if(useTimer){
+    gameTimeLeft=60;
+    document.getElementById('gtf-timer').textContent=60;
+    clearInterval(gameTimer);
+    gameTimer=setInterval(()=>{
+      gameTimeLeft--;
+      document.getElementById('gtf-timer').textContent=gameTimeLeft;
+      document.getElementById('gtf-timer-fill').style.width=(gameTimeLeft/60*100)+'%';
+      if(gameTimeLeft<=0){ clearInterval(gameTimer); showResult(gtfScore,gtfIdx,initGameTF); }
+    },1000);
+  }
+}
+
+function nextGameTF() {
+  if(gtfIdx>=gtfWords.length){ showResult(gtfScore,gtfWords.length,initGameTF); return; }
+  document.getElementById('gtf-result').style.display='none';
+  const w=gtfWords[gtfIdx];
+  gtfCorrect=Math.random()>.4;
+  let shown=gtfCorrect?w.th:ALL_WORDS.filter(x=>x.th!==w.th)[Math.floor(Math.random()*ALL_WORDS.length)].th;
+  document.getElementById('gtf-char').textContent=w.zh;
+  document.getElementById('gtf-meaning').textContent='= '+shown+' ?';
+}
+
+function gameTF(ans) {
+  const w=gtfWords[gtfIdx];
+  const correct=(ans===gtfCorrect);
+  const res=document.getElementById('gtf-result');
+  if(correct){ gtfScore++; res.textContent='✓ ถูก! 🎉'; res.className='tf-result ok'; }
+  else { res.textContent=`✗ ผิด! "${w.zh}" = "${w.th}"`; res.className='tf-result bad'; }
+  res.style.display='block';
+  document.getElementById('gtf-score-disp').textContent=`${gtfScore} / ${gtfIdx+1}`;
+  gtfIdx++;
+  setTimeout(()=>{ res.style.display='none'; nextGameTF(); },1200);
+}
+
+// -- FILL GAME --
+let fillWords=[], fillIdx=0, fillScore=0;
+function initFill() {
+  fillScore=0; fillIdx=0;
+  fillWords=ALL_WORDS.sort(()=>Math.random()-.5).slice(0,15);
+  document.getElementById('fill-score-disp').textContent='0 / 0';
+  const useTimer=gameMode==='home';
+  document.getElementById('fill-timer-wrap').style.display=useTimer?'flex':'none';
+  document.getElementById('fill-timer-bar').style.display=useTimer?'block':'none';
+  nextFill();
+  if(useTimer){
+    gameTimeLeft=60;
+    document.getElementById('fill-timer').textContent=60;
+    clearInterval(gameTimer);
+    gameTimer=setInterval(()=>{
+      gameTimeLeft--;
+      document.getElementById('fill-timer').textContent=gameTimeLeft;
+      document.getElementById('fill-timer-fill').style.width=(gameTimeLeft/60*100)+'%';
+      if(gameTimeLeft<=0){ clearInterval(gameTimer); showResult(fillScore,fillIdx,initFill); }
+    },1000);
+  }
+}
+
+function nextFill() {
+  if(fillIdx>=fillWords.length){ showResult(fillScore,fillWords.length,initFill); return; }
+  const w=fillWords[fillIdx];
+  document.getElementById('fill-char').textContent=w.zh;
+  document.getElementById('fill-thai').textContent=w.th;
+  document.getElementById('fill-score-disp').textContent=`${fillScore} / ${fillIdx}`;
+  const wrongs=ALL_WORDS.filter(x=>x.py!==w.py).sort(()=>Math.random()-.5).slice(0,3);
+  const choices=[w,...wrongs].sort(()=>Math.random()-.5);
+  const opts=document.getElementById('fill-options');
+  opts.innerHTML='';
+  choices.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=c.py;
+    btn.onclick=()=>{
+      if(c===w){ fillScore++; btn.classList.add('correct'); showConfetti(); }
+      else { btn.classList.add('wrong'); opts.querySelectorAll('.quiz-opt').forEach(b=>{ if(b.textContent===w.py) b.classList.add('correct'); }); }
+      opts.querySelectorAll('.quiz-opt').forEach(b=>b.style.pointerEvents='none');
+      fillIdx++;
+      setTimeout(()=>{ opts.querySelectorAll('.quiz-opt').forEach(b=>{ b.classList.remove('correct','wrong'); b.style.pointerEvents=''; }); nextFill(); },1200);
+    };
+    opts.appendChild(btn);
+  });
+}
+
+// ==================== UTILS ====================
+function speak(text) {
+  if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; u.rate=0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function showConfetti() {
+  const container=document.createElement('div');
+  container.className='confetti-container';
+  const colors=['#FF4757','#FFD93D','#6BCB77','#4D96FF','#C77DFF','#FF6B35'];
+  for(let i=0;i<30;i++){
+    const piece=document.createElement('div');
+    piece.className='confetti-piece';
+    piece.style.cssText=`left:${Math.random()*100}%;top:0;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.5}s;animation-duration:${1+Math.random()}s;transform:rotate(${Math.random()*360}deg);`;
+    container.appendChild(piece);
+  }
+  document.body.appendChild(container);
+  setTimeout(()=>container.remove(),2500);
+}
+
+// ==================== INIT ====================
+initLearn();
+initToneSelect();
+initMeaningMatch();
+initTF();
+</script>
+</body>
+</html>
