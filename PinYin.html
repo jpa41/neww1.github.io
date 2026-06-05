@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PinYin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8372A;
+    --gold: #FFD700;
+    --orange: #FF6B35;
+    --pink: #FF85A1;
+    --teal: #2EC4B6;
+    --purple: #9B5DE5;
+    --bg: #FFF8F0;
+    --ink: #1A1A2E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(232,55,42,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(255,215,0,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(46,196,182,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floating {
+    position: fixed;
+    font-size: 2rem;
+    opacity: 0.12;
+    pointer-events: none;
+    animation: floatUp 12s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.12; }
+    90% { opacity: 0.12; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    position: relative;
+  }
+
+  .title-main {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    color: var(--red);
+    text-shadow: 4px 4px 0 var(--gold);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .title-sub {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--ink);
+    font-weight: 700;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  .stars-row {
+    margin-top: 12px;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: rgba(0,0,0,0.08);
+    border-radius: 20px;
+    height: 14px;
+    margin: 16px 0 8px;
+    overflow: hidden;
+    border: 2px solid rgba(0,0,0,0.1);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    border-radius: 20px;
+    transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer { 0% {transform:translateX(-100%)} 100% {transform:translateX(100%)} }
+
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    opacity: 0.6;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0 16px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 3px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .tab:hover { transform: translateY(-2px); }
+
+  .tab.active {
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+  }
+
+  .tab[data-tab="tones"].active { background: var(--red); border-color: var(--red); }
+  .tab[data-tab="initials"].active { background: var(--teal); border-color: var(--teal); }
+  .tab[data-tab="finals"].active { background: var(--purple); border-color: var(--purple); }
+  .tab[data-tab="quiz"].active { background: var(--orange); border-color: var(--orange); }
+
+  .tab:not(.active) {
+    background: white;
+    color: var(--ink);
+    border-color: rgba(0,0,0,0.15);
+  }
+
+  /* SECTION PANELS */
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* TONE CARDS */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .tone-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tone-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tone-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+
+  .tone-card.t1::before { background: linear-gradient(135deg, rgba(232,55,42,0.08), transparent); }
+  .tone-card.t2::before { background: linear-gradient(135deg, rgba(46,196,182,0.08), transparent); }
+  .tone-card.t3::before { background: linear-gradient(135deg, rgba(155,93,229,0.08), transparent); }
+  .tone-card.t4::before { background: linear-gradient(135deg, rgba(255,107,53,0.08), transparent); }
+  .tone-card.t5::before { background: linear-gradient(135deg, rgba(255,215,0,0.15), transparent); }
+
+  .tone-card:hover::before { opacity: 1; }
+
+  .tone-card.t1 { border-color: rgba(232,55,42,0.3); }
+  .tone-card.t2 { border-color: rgba(46,196,182,0.3); }
+  .tone-card.t3 { border-color: rgba(155,93,229,0.3); }
+  .tone-card.t4 { border-color: rgba(255,107,53,0.3); }
+  .tone-card.t5 { border-color: rgba(255,215,0,0.5); }
+
+  .tone-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+
+  .t1 .tone-number { color: var(--red); }
+  .t2 .tone-number { color: var(--teal); }
+  .t3 .tone-number { color: var(--purple); }
+  .t4 .tone-number { color: var(--orange); }
+  .t5 .tone-number { color: #888; }
+
+  .tone-symbol {
+    font-size: 2rem;
+    margin: 6px 0 4px;
+  }
+
+  .tone-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    opacity: 0.7;
+  }
+
+  .tone-example {
+    margin-top: 10px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  .tone-pinyin {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tone-char {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: block;
+  }
+
+  .tone-meaning {
+    font-size: 0.78rem;
+    color: var(--ink);
+    opacity: 0.55;
+    margin-top: 2px;
+  }
+
+  .tone-arrow {
+    font-size: 1.8rem;
+    margin: 4px 0;
+    display: block;
+  }
+
+  /* INITIALS / FINALS GRID */
+  .pinyin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .pinyin-pill {
+    background: white;
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid rgba(0,0,0,0.1);
+    transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .pinyin-pill:hover {
+    transform: scale(1.15) translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    z-index: 2;
+    position: relative;
+  }
+
+  .pinyin-pill .py {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: block;
+    color: var(--ink);
+  }
+
+  .pinyin-pill .th {
+    font-size: 0.7rem;
+    color: var(--ink);
+    opacity: 0.5;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .pinyin-pill.group-b { border-color: rgba(232,55,42,0.4); }
+  .pinyin-pill.group-p { border-color: rgba(255,107,53,0.4); }
+  .pinyin-pill.group-m { border-color: rgba(46,196,182,0.4); }
+  .pinyin-pill.group-f { border-color: rgba(155,93,229,0.4); }
+  .pinyin-pill.group-d { border-color: rgba(255,133,161,0.4); }
+  .pinyin-pill.group-t { border-color: rgba(255,215,0,0.6); }
+  .pinyin-pill.group-n { border-color: rgba(232,55,42,0.3); }
+  .pinyin-pill.group-l { border-color: rgba(46,196,182,0.3); }
+  .pinyin-pill.group-g { border-color: rgba(46, 49, 196, 0.3); }
+  .pinyin-pill.group-k { border-color: rgba(58, 160, 158, 0.3); }
+  .pinyin-pill.group-h { border-color: rgba(36, 165, 53, 0.3); }
+  .pinyin-pill.group-j { border-color: rgba(165, 214, 20, 0.3); }
+  .pinyin-pill.group-q { border-color: rgba(131, 24, 116, 0.3); }
+  .pinyin-pill.group-x { border-color: rgba(145, 108, 225, 0.3); }
+  .pinyin-pill.group-zh { border-color: rgba(39, 157, 197, 0.3); }
+  .pinyin-pill.group-ch { border-color: rgba(56, 156, 158, 0.3); }
+  .pinyin-pill.group-sh { border-color: rgba(46, 49, 196, 0.3); }
+  .pinyin-pill.group-r { border-color: rgba(204, 122, 64, 0.393); }
+  .pinyin-pill.group-z { border-color: rgba(27, 145, 42, 0.337); }
+  .pinyin-pill.group-c { border-color: rgba(115, 43, 117, 0.495); }
+  .pinyin-pill.group-s { border-color: rgba(93, 169, 207, 0.586); }
+  .pinyin-pill.group-y { border-color: rgba(109, 163, 38, 0.432); }
+  .pinyin-pill.group-w { border-color: rgba(46, 49, 196, 0.3); }
+
+  /* POPUP */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .popup-overlay.show { display: flex; }
+
+  .popup {
+    background: white;
+    border-radius: 28px;
+    padding: 32px;
+    max-width: 340px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .popup-char {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .popup-pinyin {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 8px 0 4px;
+  }
+
+  .popup-thai {
+    font-size: 1.1rem;
+    color: var(--ink);
+    opacity: 0.6;
+  }
+
+  .popup-meaning {
+    background: linear-gradient(135deg, rgba(232,55,42,0.08), rgba(255,215,0,0.12));
+    border-radius: 14px;
+    padding: 14px;
+    margin: 16px 0;
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .play-btn {
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans Thai', sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(232,55,42,0.3);
+    margin: 4px;
+  }
+
+  .play-btn:hover { transform: scale(1.05); }
+
+  .close-btn {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: rgba(0,0,0,0.08);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .close-btn:hover { background: rgba(0,0,0,0.15); }
+
+  /* QUIZ */
+  .quiz-box {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+  }
+
+  .quiz-question {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .quiz-char {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ink);
+    display: block;
+  }
+
+  .quiz-prompt {
+    font-size: 1rem;
+    color: var(--ink);
+    opacity: 0.6;
+    margin-top: 8px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .quiz-option {
+    background: var(--bg);
+    border: 3px solid rgba(0,0,0,0.1);
+    border-radius: 16px;
+    padding: 16px 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+    font-family: 'Noto Sans Thai', sans-serif;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .quiz-option:hover:not(.answered) {
+    transform: scale(1.04);
+    border-color: var(--orange);
+    background: rgba(255,107,53,0.06);
+  }
+
+  .quiz-option.correct {
+    background: rgba(46,196,182,0.12);
+    border-color: var(--teal);
+    color: #0a7a73;
+    animation: bounceIn 0.4s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .quiz-option.wrong {
+    background: rgba(232,55,42,0.08);
+    border-color: var(--red);
+    color: var(--red);
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .quiz-feedback {
+    text-align: center;
+    min-height: 60px;
+    padding: 10px;
+  }
+
+  .feedback-emoji { font-size: 2.5rem; display: block; }
+  .feedback-text { font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+
+  .next-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--orange), var(--red));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans Thai', sans-serif;
+    margin-top: 16px;
+    box-shadow: 0 4px 16px rgba(232,55,42,0.25);
+    transition: all 0.2s;
+  }
+
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,55,42,0.3); }
+  .next-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  .quiz-score {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .score-badge {
+    background: white;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    color: var(--ink);
+  }
+
+  .score-badge span { color: var(--orange); }
+
+  /* TIP BOX */
+  .tip-box {
+    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,107,53,0.08));
+    border: 2px solid rgba(255,215,0,0.4);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .tip-box strong { color: var(--red); }
+
+  /* GROUP LABELS */
+  .group-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    opacity: 0.5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 16px 0 8px;
+  }
+
+  /* CELEBRATION */
+  .celebrate {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    overflow: hidden;
+  }
+
+  .confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 500px) {
+    .tone-grid { grid-template-columns: 1fr 1fr; }
+    .tabs { gap: 6px; }
+    .tab { padding: 8px 12px; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating decorations -->
+<div class="floating" style="left:5%;animation-delay:0s;animation-duration:15s;">🐉</div>
+<div class="floating" style="left:20%;animation-delay:3s;animation-duration:12s;">🏮</div>
+<div class="floating" style="left:40%;animation-delay:6s;animation-duration:18s;">🥢</div>
+<div class="floating" style="left:60%;animation-delay:1s;animation-duration:14s;">🐼</div>
+<div class="floating" style="left:75%;animation-delay:4s;animation-duration:16s;">🌸</div>
+<div class="floating" style="left:90%;animation-delay:8s;animation-duration:11s;">⭐</div>
+
+<div class="container">
+  <header>
+    <div class="title-main">Let's Learn Chinese!</div>
+    <div class="title-sub">学中文 · 拼音</div>
+    <div class="stars-row" id="starRow">⭐⭐⭐</div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="score-row">
+    <span>🏆 score: <strong id="totalScore">0</strong></span>
+    <span>🔥 streak: <strong id="streak">0</strong></span>
+    <span>📚 learned: <strong id="learned">0</strong>/30</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="tones" onclick="switchTab('tones')">🎵 วรรณยุกต์</button>
+    <button class="tab" data-tab="initials" onclick="switchTab('initials')">🅰️ พยัญชนะต้น</button>
+    <button class="tab" data-tab="finals" onclick="switchTab('finals')">🔤 สระ</button>
+    <button class="tab" data-tab="quiz" onclick="switchTab('quiz')">🎮 quiz</button>
+  </div>
+
+  <!-- TONES PANEL -->
+  <div class="panel active" id="panel-tones">
+    <div class="section-title">🎵 วรรณยุกต์ 4 เสียง (声调)</div>
+
+    <div class="tip-box">
+      💡 <strong>Tips:</strong> ภาษาจีนกลางมีวรรณยุกต์ 4 เสียง + เสียงเบา
+      เสียงเปลี่ยน ความหมายเปลี่ยน!<br> คลิกที่การ์ดเพื่อดูตัวอย่าง 👇
+    </div>
+
+    <div class="tone-grid">
+      <div class="tone-card t1" onclick="showTonePopup(1)">
+        <div class="tone-number">1</div>
+        <span class="tone-arrow">→</span>
+        <div class="tone-symbol">ā</div>
+        <div class="tone-name">เสียงสูงระดับ</div>
+        <div class="tone-example">
+          <div class="tone-pinyin">mā</div>
+          <span class="tone-char">妈</span>
+          <div class="tone-meaning">แม่</div>
+        </div>
+      </div>
+
+      <div class="tone-card t2" onclick="showTonePopup(2)">
+        <div class="tone-number">2</div>
+        <span class="tone-arrow">↗</span>
+        <div class="tone-symbol">á</div>
+        <div class="tone-name">เสียงขึ้น</div>
+        <div class="tone-example">
+          <div class="tone-pinyin">má</div>
+          <span class="tone-char">麻</span>
+          <div class="tone-meaning">งา / ชา</div>
+        </div>
+      </div>
+
+      <div class="tone-card t3" onclick="showTonePopup(3)">
+        <div class="tone-number">3</div>
+        <span class="tone-arrow">↘↗</span>
+        <div class="tone-symbol">ǎ</div>
+        <div class="tone-name">เสียงต่ำ-ขึ้น</div>
+        <div class="tone-example">
+          <div class="tone-pinyin">mǎ</div>
+          <span class="tone-char">马</span>
+          <div class="tone-meaning">ม้า</div>
+        </div>
+      </div>
+
+      <div class="tone-card t4" onclick="showTonePopup(4)">
+        <div class="tone-number">4</div>
+        <span class="tone-arrow">↘</span>
+        <div class="tone-symbol">à</div>
+        <div class="tone-name">เสียงตก</div>
+        <div class="tone-example">
+          <div class="tone-pinyin">mà</div>
+          <span class="tone-char">骂</span>
+          <div class="tone-meaning">ดุ / ด่า</div>
+        </div>
+      </div>
+
+      <div class="tone-card t5" onclick="showTonePopup(5)">
+        <div class="tone-number">5</div>
+        <span class="tone-arrow">·</span>
+        <div class="tone-symbol">a</div>
+        <div class="tone-name">เสียงเบา (เบา&สั้น)</div>
+        <div class="tone-example">
+          <div class="tone-pinyin">ma</div>
+          <span class="tone-char">吗</span>
+          <div class="tone-meaning">มั้ย<br>(ใช้ต่อท้ายประโยคคำถาม)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="tip-box">
+      🎵 <strong>จำง่ายๆ:</strong> "แม่ (mā) ดุด่า (mà) ขี่ม้า (mǎ) จนชา (má)" — ประโยคนี้ใช้ทั้ง 4 เสียงเลย! ✨
+    </div> -->
+  </div>
+
+  <!-- INITIALS PANEL -->
+  <div class="panel" id="panel-initials">
+    <div class="section-title">🅰️ พยัญชนะต้น (声母) 21 ตัว</div>
+
+    <div class="tip-box">
+      💡 <strong>Tips:</strong> พยัญชนะต้นคือเสียงแรกของพยางค์ (คลิกแต่ละตัวเพื่อฟังและดูวิธีออกเสียง!)
+    </div>
+
+    <div class="group-label">กลุ่มริมฝีปาก (b, p, m, f)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-b" onclick="showPinyinPopup('b','ป','บ้าน','bā','八','เลข 8')"><span class="py">b</span><span class="th">ป</span></div>
+      <div class="pinyin-pill group-p" onclick="showPinyinPopup('p','พ (ลมแรง)','ป้าย','pà','怕','กลัว')"><span class="py">p</span><span class="th">พ</span></div>
+      <div class="pinyin-pill group-m" onclick="showPinyinPopup('m','ม','มา','mā','妈','แม่')"><span class="py">m</span><span class="th">ม</span></div>
+      <div class="pinyin-pill group-f" onclick="showPinyinPopup('f','ฟ','ฟา','fǎ','法','กฎ')"><span class="py">f</span><span class="th">ฟ</span></div>
+    </div>
+
+    <div class="group-label">กลุ่มฟัน-ลิ้น (d, t, n, l)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-d" onclick="showPinyinPopup('d','ต','ดาว','dà','大','ใหญ่')"><span class="py">d</span><span class="th">ต</span></div>
+      <div class="pinyin-pill group-t" onclick="showPinyinPopup('t','ท (ลมแรง)','ทาน','tā','他','เขา')"><span class="py">t</span><span class="th">ท</span></div>
+      <div class="pinyin-pill group-n" onclick="showPinyinPopup('n','น','น้ำ','nǐ','你','คุณ')"><span class="py">n</span><span class="th">น</span></div>
+      <div class="pinyin-pill group-l" onclick="showPinyinPopup('l','ล','ลา','le','了','แล้ว')"><span class="py">l</span><span class="th">ล</span></div>
+    </div>
+
+    <div class="group-label">กลุ่มโคน-ลิ้น (g, k, h)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-g" onclick="showPinyinPopup('g','ก (ไม่มีลม)','เกอ','gē','哥','พี่ชาย')"><span class="py">g</span><span class="th">ก</span></div>
+      <div class="pinyin-pill group-k" onclick="showPinyinPopup('k','ค (มีลม)','เคอ','kǎ','卡','การ์ด')"><span class="py">k</span><span class="th">ค</span></div>
+      <div class="pinyin-pill group-h" onclick="showPinyinPopup('h','ฮ','เฮอ','hé','和','และ')"><span class="py">h</span><span class="th">ฮ</span></div>
+    </div>
+
+    <div class="group-label">กลุ่มเพดาน (j, q, x)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-j" onclick="showPinyinPopup('j','จ','จาน','jiā','家','บ้าน')"><span class="py">j</span><span class="th">จ</span></div>
+      <div class="pinyin-pill group-q" onclick="showPinyinPopup('q','ช','เฉียน','qī','七','เลข 7')"><span class="py">q</span><span class="th">ช</span></div>
+      <div class="pinyin-pill group-x" onclick="showPinyinPopup('x','ซ','ซ้าย','xiǎo','小','เล็ก')"><span class="py">x</span><span class="th">ซ</span></div>
+    </div>
+
+    <div class="group-label">กลุ่มม้วนลิ้น (zh, ch, sh, r)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-zh" onclick="showPinyinPopup('zh','จ (ม้วนลิ้น)','จ๋อ','zhōng','中','กลาง')"><span class="py">zh</span><span class="th">จ*</span></div>
+      <div class="pinyin-pill group-ch" onclick="showPinyinPopup('ch','ช (ม้วนลิ้น)','ช้าง','chī','吃','กิน')"><span class="py">ch</span><span class="th">ช*</span></div>
+      <div class="pinyin-pill group-sh" onclick="showPinyinPopup('sh','ซ (ม้วนลิ้น)','ซ่า','shū','书','หนังสือ')"><span class="py">sh</span><span class="th">ซ*</span></div>
+      <div class="pinyin-pill group-r" onclick="showPinyinPopup('r','ร (ม้วน)','เร็ว','rén','人','คน')"><span class="py">r</span><span class="th">ร*</span></div>
+    </div>
+
+    <div class="group-label">กลุ่มฟัน (z, c, s)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-z" onclick="showPinyinPopup('z','ซ-จ (ไม่ม้วน)','ซ้าย','zài','在','อยู่ที่')"><span class="py">z</span><span class="th">ซจ</span></div>
+      <div class="pinyin-pill group-c" onclick="showPinyinPopup('c','ซ-ช (มีลม)','เฉ่า','cǎo','草','หญ้า')"><span class="py">c</span><span class="th">ซช</span></div>
+      <div class="pinyin-pill group-s" onclick="showPinyinPopup('s','ส','สาร','sān','三','สาม')"><span class="py">s</span><span class="th">ส</span></div>
+    </div>
+
+    <div class="group-label">กึ่งสระ (y, w)</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill group-y" onclick="showPinyinPopup('y','ย','ยาน','yī','一','หนึ่ง')"><span class="py">y</span><span class="th">ย (อ)</span></div>
+      <div class="pinyin-pill group-w" onclick="showPinyinPopup('w','ว','วาน','wǒ','我','ฉัน')"><span class="py">w</span><span class="th">ว</span></div>
+    </div>
+  </div>
+
+  <!-- FINALS PANEL -->
+  <div class="panel" id="panel-finals">
+    <div class="section-title">🔤 สระ (韵母)</div>
+
+    <div class="tip-box">
+      💡 <strong>สระหลัก 6 ตัว:</strong> a, o, e, i, u, ü — เป็นรากของสระทั้งหมด
+    </div>
+
+    <div class="group-label">สระเดี่ยว</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill" onclick="showFinalPopup('a','อา','อา','āyí','阿姨','ป้า')"><span class="py">a</span><span class="th">อา</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('o','โอ','โอ','wǒ','我','ฉัน')"><span class="py">o</span><span class="th">โอ</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('e','เออ','เออ','hē','喝','ดื่ม')"><span class="py">e</span><span class="th">เออ</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('i','อี','อี','nǐ','你','คุณ')"><span class="py">i</span><span class="th">อี</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('u','อู','อู','shū','书','หนังสือ')"><span class="py">u</span><span class="th">อู</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('ü','อวี (ปากจู๋)','อวี','yú','鱼','ปลา')"><span class="py">ü</span><span class="th">อวี</span></div>
+    </div>
+
+    <div class="group-label">สระผสม ai, ei, ao, ou</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill" onclick="showFinalPopup('ai','อาย','อาย','ài','爱','รัก')"><span class="py">ai</span><span class="th">อาย</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('ei','เอย','เอย','gěi','给','ให้')"><span class="py">ei</span><span class="th">เอย</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('ao','เอา','เอา','hǎo','好','ดี')"><span class="py">ao</span><span class="th">เอา</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('ou','โอว','โอว','gǒu','狗','หมา')"><span class="py">ou</span><span class="th">โอว</span></div>
+    </div>
+
+    <div class="group-label">สระมีตัวสะกด an, en, ang, eng, ong</div>
+    <div class="pinyin-grid">
+      <div class="pinyin-pill" onclick="showFinalPopup('an','อาน','อาน','sān','三','สาม')"><span class="py">an</span><span class="th">อาน</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('en','เอิน','เอิน','rén','人','คน')"><span class="py">en</span><span class="th">เอิน</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('ang','อาง','อาง','máng','忙','ยุ่ง')"><span class="py">ang</span><span class="th">อาง</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('eng','เอิง','เอิง','péng','朋','เพื่อน')"><span class="py">eng</span><span class="th">เอิง</span></div>
+      <div class="pinyin-pill" onclick="showFinalPopup('ong','อง','อง','zhōng','中','กลาง')"><span class="py">ong</span><span class="th">อง</span></div>
+    </div>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div class="panel" id="panel-quiz">
+    <div class="section-title">🎮 Quiz!</div>
+
+    <div class="quiz-score">
+      <div class="score-badge">✅ ถูก: <span id="qCorrect">0</span></div>
+      <div class="score-badge">❌ ผิด: <span id="qWrong">0</span></div>
+      <!-- <div class="score-badge">📊 ระดับ: <span id="qLevel">ง่าย</span></div> -->
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-question">
+        <span class="quiz-char" id="quizChar">妈</span>
+        <div class="quiz-prompt" id="quizPrompt">เลือกพินอินที่ถูกต้อง</div>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+      ข้อต่อไป →
+    </button>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup(event)">
+  <div class="popup" id="popup">
+    <button class="close-btn" onclick="closePopupBtn()">✕</button>
+    <div class="popup-char" id="popupChar"></div>
+    <div class="popup-pinyin" id="popupPinyin"></div>
+    <div class="popup-thai" id="popupThai"></div>
+    <div class="popup-meaning" id="popupMeaning"></div>
+    <button id="audioBtn" class="play-btn" onclick="speakChinese()">🔊 ฟังเสียง</button>
+    <button class="play-btn" onclick="markLearned()" id="learnBtn" style="background:linear-gradient(135deg,var(--teal),#1a9e97);">✅ เรียนแล้ว!</button>
+  </div>
+</div>
+
+<!-- CELEBRATE -->
+<div class="celebrate" id="celebrate"></div>
+
+<script>
+let totalScore = 0;
+let streak = 0;
+let learnedSet = new Set();
+let currentPinyin = '';
+let currentChar = '';
+let qCorrect = 0, qWrong = 0;
+let answered = false;
+
+const toneData = {
+  1: { name: 'เสียงระดับ (ā)', desc: 'พูดเสียงราบเรียบ', char: 'ā', pinyin: '→', thai: 'ออกเสียง: มา (เสียงคงที่)', meaning: '💬 妈 (mā) — แม่' },
+  2: { name: 'เสียงขึ้น (á)', desc: 'เสียงขึ้นจากต่ำไปสูง', char: 'á', pinyin: '↗', thai: 'ออกเสียง: หมา (เสียงขึ้น)', meaning: '💬 麻 (má) — งา / ชา' },
+  3: { name: 'เสียงต่ำ-ขึ้น (ǎ)', desc: 'เสียงตกลงก่อนแล้วขึ้น', char: 'ǎ', pinyin: '↘↗', thai: 'ออกเสียง: หม่า (ตก-ขึ้น)', meaning: '💬 马 (mǎ) — ม้า 🐴' },
+  4: { name: 'เสียงตก (à)', desc: 'เสียงตกลงอย่างรวดเร็ว เหมือนพูดด้วยความหนักแน่น', char: 'à', pinyin: '↘', thai: 'ออกเสียง: ม่า (ตกลง)', meaning: '💬 骂 (mà) — ด่า / ว่า' },
+  5: { name: 'เสียงเบา (neutral tone)', desc: 'เบาและสั้น ไม่มีวรรณยุกต์', char: 'a', pinyin: '·', thai: 'ออกเสียง: มา (เบา+สั้น)', meaning: '💬 吗 (ma) — มั้ย' }
+};
+
+let currentSpeakText = '';
+
+function showTonePopup(n) {
+  const d = toneData[n];
+  document.getElementById('popupChar').textContent = d.char;
+  document.getElementById('popupPinyin').textContent = d.pinyin;
+  document.getElementById('popupThai').textContent = d.name + ' — ' + d.desc;
+  document.getElementById('popupMeaning').textContent = d.meaning;
+  // currentSpeakText = d.char;
+  currentPinyin = d.pinyin;
+  document.getElementById('audioBtn').style.display = 'none';
+  document.getElementById('popupOverlay').classList.add('show');
+}
+
+function showPinyinPopup(py, sound, thai, exPinyin, exChar, exMeaning) {
+  document.getElementById('popupChar').textContent = exChar;
+  document.getElementById('popupPinyin').textContent = exPinyin;
+  document.getElementById('popupThai').textContent = `"${py}" ออกเสียงคล้าย "${sound}" ในภาษาไทย`;
+  document.getElementById('popupMeaning').textContent = `📖 ตัวอย่าง: ${exChar} (${exPinyin}) = ${exMeaning}`;
+  currentSpeakText = exChar;
+  currentPinyin = py;
+  document.getElementById('audioBtn').style.display = '';
+  document.getElementById('popupOverlay').classList.add('show');
+}
+
+function showFinalPopup(py, sound, thai, exPinyin, exChar, exMeaning) {
+  document.getElementById('popupChar').textContent = py;
+  document.getElementById('popupPinyin').textContent = " ";
+  document.getElementById('popupThai').textContent = `"${py}" ออกเสียงคล้าย "${sound}" ในภาษาไทย`;
+  document.getElementById('popupMeaning').textContent = `📖 ตัวอย่าง: ${exChar} (${exPinyin}) = ${exMeaning}`;
+  currentSpeakText = exChar;
+  currentPinyin = py;
+  document.getElementById('audioBtn').style.display = '';
+  document.getElementById('popupOverlay').classList.add('show');
+}
+
+function closePopup(e) {
+  if (e.target === document.getElementById('popupOverlay')) closePopupBtn();
+}
+
+function closePopupBtn() {
+  document.getElementById('popupOverlay').classList.remove('show');
+}
+
+function speakChinese() {
+  const utter = new SpeechSynthesisUtterance(currentSpeakText);
+  utter.lang = 'zh-CN';
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
+
+function markLearned() {
+  if (!learnedSet.has(currentPinyin)) {
+    learnedSet.add(currentPinyin);
+    totalScore += 10;
+    updateStats();
+    celebrate();
+  }
+  closePopupBtn();
+}
+
+function updateStats() {
+  document.getElementById('totalScore').textContent = totalScore;
+  document.getElementById('streak').textContent = streak;
+  document.getElementById('learned').textContent = learnedSet.size;
+  const pct = Math.min((learnedSet.size / 30) * 100, 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  const stars = learnedSet.size < 5 ? '⭐⭐⭐' : learnedSet.size < 15 ? '⭐⭐⭐🌟' : '⭐⭐⭐🌟💫';
+  document.getElementById('starRow').textContent = stars;
+}
+
+// QUIZ DATA
+const quizData = [
+  { char: '妈', pinyin: 'mā', meaning: 'แม่', options: ['mā', 'má', 'mǎ', 'mà'] },
+  { char: '好', pinyin: 'hǎo', meaning: 'ดี', options: ['hāo', 'háo', 'hǎo', 'hào'] },
+  { char: '你', pinyin: 'nǐ', meaning: 'คุณ', options: ['nī', 'ní', 'nǐ', 'nì'] },
+  { char: '猫', pinyin: 'māo', meaning: 'แมว', options: ['māo', 'máo', 'mǎo', 'mào'] },
+  { char: '大', pinyin: 'dà', meaning: 'ใหญ่', options: ['dā', 'dá', 'dǎ', 'dà'] },
+  { char: '小', pinyin: 'xiǎo', meaning: 'เล็ก', options: ['xiāo', 'xiáo', 'xiǎo', 'xiào'] },
+  { char: '书', pinyin: 'shū', meaning: 'หนังสือ', options: ['shū', 'shú', 'shǔ', 'shù'] },
+  { char: '水', pinyin: 'shuǐ', meaning: 'น้ำ', options: ['shuī', 'shuí', 'shuǐ', 'shuì'] },
+  { char: '饭', pinyin: 'fàn', meaning: 'ข้าว', options: ['fān', 'fán', 'fǎn', 'fàn'] },
+  { char: '人', pinyin: 'rén', meaning: 'คน', options: ['rēn', 'rén', 'rěn', 'rèn'] },
+  { char: '钱', pinyin: 'qián', meaning: 'เงิน', options: ['qiān', 'qián', 'qiǎn', 'qiàn'] },
+  { char: '爱', pinyin: 'ài', meaning: 'รัก', options: ['āi', 'ái', 'ǎi', 'ài'] },
+  { char: '家', pinyin: 'jiā', meaning: 'บ้าน', options: ['jiā', 'jiá', 'jiǎ', 'jià'] },
+  { char: '吃', pinyin: 'chī', meaning: 'กิน', options: ['chī', 'chí', 'chǐ', 'chì'] },
+  { char: '狗', pinyin: 'gǒu', meaning: 'หมา', options: ['gōu', 'góu', 'gǒu', 'gòu'] },
+];
+
+let quizIndex = 0;
+let shuffledQuiz = [];
+
+function shuffleArray(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function initQuiz() {
+  shuffledQuiz = shuffleArray(quizData);
+  quizIndex = 0;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = shuffledQuiz[quizIndex % shuffledQuiz.length];
+  document.getElementById('quizChar').textContent = q.char;
+  document.getElementById('quizPrompt').textContent = `เลือกพินอินของ "${q.meaning}"`;
+  document.getElementById('quizFeedback').innerHTML = '';
+  document.getElementById('nextBtn').disabled = true;
+
+  const opts = shuffleArray(q.options);
+  const optDiv = document.getElementById('quizOptions');
+  optDiv.innerHTML = '';
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(btn, opt, q.pinyin, q.meaning, q.char);
+    optDiv.appendChild(btn);
+  });
+
+  const level = quizIndex < 5 ? 'ง่าย' : quizIndex < 10 ? 'ปานกลาง' : 'ท้าทาย!';
+  document.getElementById('qLevel').textContent = level;
+}
+
+function checkAnswer(btn, chosen, correct, meaning, char) {
+  if (answered) return;
+  answered = true;
+
+  document.querySelectorAll('.quiz-option').forEach(b => b.classList.add('answered'));
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    streak++;
+    qCorrect++;
+    totalScore += 15 + (streak > 3 ? 5 : 0);
+    const msgs = ['🎉 เยี่ยมมาก!', '⭐ เก่งมาก!', '🔥 ถูกอีกแล้ว!', '🌟 สุดยอด!', '💪 เทพมาก!'];
+    const msg = streak >= 3 ? `🔥🔥🔥 ถูกติดต่อกัน ${streak} ข้อ!` : msgs[Math.floor(Math.random() * msgs.length)];
+    document.getElementById('quizFeedback').innerHTML = `<span class="feedback-emoji">✅</span><span class="feedback-text">${msg} "${char}" อ่านว่า ${correct} แปลว่า "${meaning}"</span>`;
+    speakWord(char);
+    if (streak % 5 === 0) celebrate();
+  } else {
+    btn.classList.add('wrong');
+    streak = 0;
+    qWrong++;
+    document.querySelectorAll('.quiz-option').forEach(b => {
+      if (b.textContent === correct) b.classList.add('correct');
+    });
+    document.getElementById('quizFeedback').innerHTML = `<span class="feedback-emoji">💡</span><span class="feedback-text">ที่ถูกคือ ${correct} — "${char}" แปลว่า "${meaning}" ลองใหม่ได้เลย!</span>`;
+  }
+
+  document.getElementById('qCorrect').textContent = qCorrect;
+  document.getElementById('qWrong').textContent = qWrong;
+  document.getElementById('nextBtn').disabled = false;
+  updateStats();
+  quizIndex++;
+}
+
+function nextQuestion() {
+  loadQuestion();
+}
+
+function speakWord(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'zh-CN';
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
+
+function celebrate() {
+  const el = document.getElementById('celebrate');
+  el.innerHTML = '';
+  const colors = ['#E8372A','#FFD700','#FF6B35','#2EC4B6','#9B5DE5','#FF85A1'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      width: ${6 + Math.random() * 8}px;
+      height: ${6 + Math.random() * 8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${1.5 + Math.random() * 2}s;
+      animation-delay: ${Math.random() * 0.5}s;
+    `;
+    el.appendChild(c);
+  }
+  setTimeout(() => el.innerHTML = '', 3000);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  if (tab === 'quiz') initQuiz();
+}
+
+// Init
+initQuiz();
+</script>
+</body>
+</html>
